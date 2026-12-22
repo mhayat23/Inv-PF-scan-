@@ -1,0 +1,133 @@
+ticker,name,sector,sector_source,weight,tier,yahoo
+OGDC,Oil & Gas Development Company Limited,Oil & Gas Exploration,Your list,10.25,A,OGDC.KA
+MEBL,Meezan Bank Limited,Commercial Banks,Your list,8.2,A,MEBL.KA
+FFC,Fauji Fertilizer Company Limited,Fertilizer,Your list,6.99,A,FFC.KA
+MARI,Mari Energies Limited,Oil & Gas Exploration,Your list,6.83,A,MARI.KA
+LUCK,Lucky Cement Limited,Cement,Your list,5.05,A,LUCK.KA
+PPL,Pakistan Petroleum Limited,Oil & Gas Exploration,Your list,4.65,A,PPL.KA
+ENGROH,Engro Holdings Limited,Inv. Banks / Inv. Cos.,Your list,3.07,A,ENGROH.KA
+NESTLE,Nestle Pakistan Limited,Food & Personal Care,Your list,2.74,A,NESTLE.KA
+COLG,Colgate‑Palmolive,Food & Personal Care,Your list,2.64,A,COLG.KA
+FATIMA,Fatima Fertilizer Company Limited,Fertilizer,Your list,2.6,A,FATIMA.KA
+EFERT,Engro Fertilizers Limited,Fertilizer,Your list,2.53,A,EFERT.KA
+HUBC,The Hub Power Company Limited,Power Generation,Your list,2.27,A,HUBC.KA
+PSO,Pakistan State Oil Company Limited,Oil & Gas Marketing,Your list,1.37,A,PSO.KA
+SLM,Service Long March Tyres Limited,Automobile Parts & Accessories,Your list,1.33,A,SLM.KA
+FCCL,Fauji Cement Company Limited,Cement,Your list,1.21,A,FCCL.KA
+FABL,Faysal Bank Limited,Commercial Banks,Your list,1.19,A,FABL.KA
+ILP,Interloop Limited,Textile,Your list,1.18,A,ILP.KA
+MTL,Millat Tractors Limited,Automobile Assembler,Your list,0.99,A,MTL.KA
+FCEPL,Frieslandcampina Engro Pakistan Limited,Food & Personal Care,Your list,0.96,A,FCEPL.KA
+ISIL,Ismail Industries Limited,Food & Personal Care,Your list,0.95,A,ISIL.KA
+GLAXO,GlaxoSmithKline Pakistan Limited,Pharmaceuticals,Your list,0.89,A,GLAXO.KA
+MLCF,Maple Leaf Cement Factory Limited,Cement,Your list,0.89,A,MLCF.KA
+ABOT,Abbott Laboratories,Pharmaceuticals,Your list,0.86,A,ABOT.KA
+ATRL,Attock Refinery Limited,Refinery,Your list,0.76,A,ATRL.KA
+DGKC,D.G. Khan Cement Company Limited,Cement,Your list,0.72,A,DGKC.KA
+LCI,Lucky Core Industries Limited,Chemical,Your list,0.68,A,LCI.KA
+HALEON,Haleon Pakistan Limited,Pharmaceuticals,Your list,0.66,A,HALEON.KA
+SRVI,Service Industries Limited,Leather & Footwear,Your list,0.66,A,SRVI.KA
+RMPL,Rafhan Maize Products Company Limited,Food & Personal Care,Your list,0.65,A,RMPL.KA
+SAZEW,Sazgar Engineering Works Limited,Automobile Assembler,Your list,0.65,A,SAZEW.KA
+IBFL,Ibrahim Fibres Limited,Synthetic & Rayon,Your list,0.64,A,IBFL.KA
+APL,Attock Petroleum Limited,Oil & Gas Marketing,Your list,0.6,A,APL.KA
+CNERGY,Cnergyico PK Limited,Refinery,Your list,0.52,A,CNERGY.KA
+PIOC,Pioneer Cement Limited,Cement,Your list,0.5,A,PIOC.KA
+KTML,Kohinoor Textile Mills Limited,Textile,Your list,0.48,B,KTML.KA
+CHCC,Cherat Cement Company Limited,Cement,Your list,0.47,B,CHCC.KA
+PKGS,Packages Limited,"Paper, Board & Packaging",Your list,0.47,B,PKGS.KA
+HINOON,Highnoon Laboratories Limited,Pharmaceuticals,Your list,0.43,B,HINOON.KA
+JVDC,Javedan Corporation Limited,Property,Your list,0.43,B,JVDC.KA
+SNGP,Sui Northern Gas Pipelines Limited,Oil & Gas Marketing,Your list,0.43,B,SNGP.KA
+PRL,Pakistan Refinery Limited,Refinery,Your list,0.42,B,PRL.KA
+GHNI,Ghandhara Industries Limited,Automobile Assembler,My tag from company name,0.39,B,GHNI.KA
+SEARL,The Searle Company Limited,Pharmaceuticals,My tag from company name,0.37,B,SEARL.KA
+AGP,AGP Limited,,Unclear - left blank,0.36,B,AGP.KA
+NML,Nishat Mills Limited,Textile,My tag from company name,0.36,B,NML.KA
+AIRLINK,Air Link Communication Limited,Technology & Communication,My tag from company name,0.32,B,AIRLINK.KA
+GHGL,Ghani Glass Limited,Glass & Ceramics,My tag from company name,0.32,B,GHGL.KA
+HPL,Hoechst Pakistan Limited,,Unclear - left blank,0.32,B,HPL.KA
+PSYL,Pakistan Synthetics Limited,Synthetic & Rayon,My tag from company name,0.32,B,PSYL.KA
+FFL,Fauji Foods Limited,Food & Personal Care,My tag from company name,0.3,B,FFL.KA
+NOVENTRA,Noventra Limited,,Unclear - left blank,0.3,B,NOVENTRA.KA
+ACPL,Attock Cement Pakistan Limited,Cement,My tag from company name,0.29,B,ACPL.KA
+ISL,International Steels Limited,Steel & Engineering,My tag from company name,0.29,B,ISL.KA
+NRL,National Refinery Limited,Refinery,My tag from company name,0.29,B,NRL.KA
+SAPT,Sapphire Textile Mills Limited,Textile,My tag from company name,0.29,B,SAPT.KA
+FLYNG,Flying Cement Company Limited,Cement,My tag from company name,0.26,B,FLYNG.KA
+PAKOXY,Pakistan Oxygen Limited,Chemical,My tag from company name,0.26,B,PAKOXY.KA
+EPCL,Engro Polymer & Chemicals Limited,Chemical,My tag from company name,0.25,B,EPCL.KA
+GAL,Ghandhara Automobiles Limited,Automobile Assembler,My tag from company name,0.24,B,GAL.KA
+BIPL,BankIslami Pakistan Limited,Commercial Banks,My tag from company name,0.23,B,BIPL.KA
+HCAR,Honda Atlas Cars (Pakistan) Limited,Automobile Assembler,My tag from company name,0.23,B,HCAR.KA
+PAEL,Pak Elektron Limited,Cables & Electrical,My tag from company name,0.23,B,PAEL.KA
+SHFA,Shifa International Hospitals Limited,Healthcare,My tag from company name,0.23,B,SHFA.KA
+POWER,Power Cement Limited,Cement,My tag from company name,0.22,B,POWER.KA
+AGTL,Al‑Ghazi Tractors Limited,Automobile Assembler,My tag from company name,0.21,B,AGTL.KA
+PIBTL,Pakistan International Bulk Terminal,Transport & Logistics,My tag from company name,0.19,B,PIBTL.KA
+IPAK,International Packaging Films Limited,"Paper, Board & Packaging",My tag from company name,0.18,B,IPAK.KA
+SGF,Service GlobalFootwear Limited,Leather & Footwear,My tag from company name,0.18,B,SGF.KA
+MUGHAL,Mughal Iron & Steel Industries Limited,Steel & Engineering,My tag from company name,0.17,B,MUGHAL.KA
+INIL,International Industries Limited,Steel & Engineering,My tag from company name,0.16,B,INIL.KA
+SPSL,Sitara Petroleum Service Limited,,Unclear - left blank,0.16,B,SPSL.KA
+SSGC,Sui Southern Gas Company Limited,Oil & Gas Marketing,My tag from company name,0.16,B,SSGC.KA
+GCIL,Ghani Chemical Industries Limited,Chemical,My tag from company name,0.15,B,GCIL.KA
+GWLC,Gharibwal Cement Limited,Cement,My tag from company name,0.15,B,GWLC.KA
+GATM,Gul Ahmed Textile Mills Limited,Textile,My tag from company name,0.14,B,GATM.KA
+FEROZ,Ferozsons Laboratories Limited,Pharmaceuticals,My tag from company name,0.13,B,FEROZ.KA
+FML,Feroze1888 Mills Limited,Textile,My tag from company name,0.13,B,FML.KA
+KPUS,Khairpur Sugar Mills Limited,Sugar,My tag from company name,0.13,B,KPUS.KA
+NCPL,Nishat Chunian Power Limited,Power Generation,My tag from company name,0.13,B,NCPL.KA
+FCL,Fast Cables Limited,Cables & Electrical,My tag from company name,0.12,B,FCL.KA
+AABS,Al‑Abbas Sugar Mills Limited,Sugar,My tag from company name,0.11,B,AABS.KA
+ARPL,Archroma Pakistan Limited,Chemical,My tag from company name,0.11,B,ARPL.KA
+ASL,Aisha Steel Mills Limited,Steel & Engineering,My tag from company name,0.11,B,ASL.KA
+CPHL,Citi Pharma Ltd.,Pharmaceuticals,My tag from company name,0.11,B,CPHL.KA
+ICL,Ittehad Chemicals Limited,Chemical,My tag from company name,0.11,B,ICL.KA
+SIEM,Siemens (Pakistan) Engineering,Cables & Electrical,My tag from company name,0.11,B,SIEM.KA
+AVN,Avanceon Limited,Technology & Communication,My tag from company name,0.09,C,AVN.KA
+BFBIO,BF Biosciences Limited,Pharmaceuticals,My tag from company name,0.09,C,BFBIO.KA
+SITC,Sitara Chemical Industries Limited,Chemical,My tag from company name,0.09,C,SITC.KA
+BBFL,Big Bird Foods Limited,Food & Personal Care,My tag from company name,0.08,C,BBFL.KA
+GATI,Gatron (Industries) Limited,Synthetic & Rayon,My tag from company name,0.08,C,GATI.KA
+MACTER,Macter International Limited,Pharmaceuticals,My tag from company name,0.08,C,MACTER.KA
+NETSOL,NetSol Technologies Limited,Technology & Communication,My tag from company name,0.08,C,NETSOL.KA
+SOYASUP,Agro Processors & Atmospheric Gases Ltd,Chemical,My tag from company name,0.08,C,SOYASUP.KA
+BFAGRO,Barkat Frisian Agro Limited,Food & Personal Care,My tag from company name,0.07,C,BFAGRO.KA
+CEPB,Century Paper & Board Mills Limited,"Paper, Board & Packaging",My tag from company name,0.07,C,CEPB.KA
+EPQL,Engro Powergen Qadirpur Limited,Power Generation,My tag from company name,0.07,C,EPQL.KA
+FZCM,Fazal Cloth Mills Limited,Textile,My tag from company name,0.07,C,FZCM.KA
+GADT,Gadoon Textile Mills Limited,Textile,My tag from company name,0.07,C,GADT.KA
+MSOT,Masood Textile Mills Limited,Textile,My tag from company name,0.07,C,MSOT.KA
+PTL,Panther Tyres Ltd.,Automobile Parts & Accessories,My tag from company name,0.07,C,PTL.KA
+SPEL,SPEL Limited,Technology & Communication,My tag from company name,0.07,C,SPEL.KA
+BAFS,Baba Farid Sugar Mills Limited,Sugar,My tag from company name,0.06,C,BAFS.KA
+GDL,Ghani Dairies Limited,Food & Personal Care,My tag from company name,0.06,C,GDL.KA
+GGL,Ghani Global Holdings Limited,,Unclear - left blank,0.06,C,GGL.KA
+GVGL,Ghani Value Glass Limited,Glass & Ceramics,My tag from company name,0.06,C,GVGL.KA
+HINO,Hinopak Motors Limited,Automobile Assembler,My tag from company name,0.06,C,HINO.KA
+KSBP,KSB Pumps Company Limited,Steel & Engineering,My tag from company name,0.06,C,KSBP.KA
+SHSML,Shahmurad Sugar Mills Limited,Sugar,My tag from company name,0.06,C,SHSML.KA
+ATBA,Atlas Battery Limited,Automobile Parts & Accessories,My tag from company name,0.05,C,ATBA.KA
+CRTM,The Crescent Textile Mills Limited,Textile,My tag from company name,0.05,C,CRTM.KA
+CSAP,Crescent Steel & Allied Products Limited,Steel & Engineering,My tag from company name,0.05,C,CSAP.KA
+OTSU,Otsuka Pakistan Limited,Pharmaceuticals,My tag from company name,0.05,C,OTSU.KA
+PREMA,At‑Tahur Limited,Food & Personal Care,My tag from company name,0.05,C,PREMA.KA
+SLGL,Secure Logistics‑Trax Group Limited,Transport & Logistics,My tag from company name,0.05,C,SLGL.KA
+AGIL,Agriauto Industries Limited,Automobile Parts & Accessories,My tag from company name,0.04,C,AGIL.KA
+ANL,Azgard Nine Limited,Textile,My tag from company name,0.04,C,ANL.KA
+BECO,Beco Steel Limited,Steel & Engineering,My tag from company name,0.04,C,BECO.KA
+BIFO,Biafo Industries Limited,Chemical,My tag from company name,0.04,C,BIFO.KA
+BTL,Blessed Textiles Limited,Textile,My tag from company name,0.04,C,BTL.KA
+DCL,Dewan Cement Limited,Cement,My tag from company name,0.04,C,DCL.KA
+DOL,Descon Oxychem Limited,Chemical,My tag from company name,0.04,C,DOL.KA
+FECTC,Fecto Cement Limited,Cement,My tag from company name,0.04,C,FECTC.KA
+FRCL,Frontier Ceramics Limited,Glass & Ceramics,My tag from company name,0.04,C,FRCL.KA
+HTL,Hi‑Tech Lubricants Limited,Oil & Gas Marketing,My tag from company name,0.04,C,HTL.KA
+IMAGE,Image Pakistan Limited,,Unclear - left blank,0.04,C,IMAGE.KA
+LIVEN,Liven Pharma Limited,Pharmaceuticals,My tag from company name,0.04,C,LIVEN.KA
+LOADS,Loads Limited,Automobile Parts & Accessories,My tag from company name,0.04,C,LOADS.KA
+MRNS,Mehran Sugar Mills Limited,Sugar,My tag from company name,0.04,C,MRNS.KA
+NRSL,Nimir Resins Limited,Chemical,My tag from company name,0.04,C,NRSL.KA
+PICT,Pakistan International Container,Transport & Logistics,My tag from company name,0.04,C,PICT.KA
+REWM,Reliance Weaving Mills Limited,Textile,My tag from company name,0.04,C,REWM.KA

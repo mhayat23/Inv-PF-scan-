@@ -1,0 +1,77 @@
+# investment Setup scanner: settings
+# Everything here can be edited on GitHub (pencil icon) and the page rebuilds on the next run.
+
+provider: yfinance            # yfinance | csv_dir (put OHLCV files in data/manual/<SYMBOL>.csv)
+manual_data_dir: data/manual
+output_dir: docs
+
+markets:
+  PSX:
+    watchlist: data/watchlist_psx.csv
+    slots: 10                 # portfolio size
+    max_per_sector: 3         # never more than 3 stocks from one sector
+    currency: PKR
+  UAE:
+    watchlist: data/watchlist_uae.csv
+    slots: 6
+    max_per_sector: 2         # UAE is capped at 2 per sector
+    currency: AED
+
+# Capital rule from the deck: max 10% of the capital you plan to invest in the next 6 months in one stock.
+# Put your amount here to see the maximum per stock on the page (leave null to hide).
+capital:
+  max_position_pct: 10
+  PSX: null
+  UAE: null
+
+history:
+  min_weekly_candles: 60      # fewer than this: stock is skipped ("not enough data")
+  min_monthly_candles: 24     # fewer than this: "short history", only controlling WEEKLY zones are used
+  min_quarterly_candles: 8    # fewer than this: 3-Month zones are not used
+
+strategy:
+  # ---- zone detection (demand = long entries, supply = targets only) ----
+  atr_len: 14
+  base_body_atr: 0.5          # a base ("halt") candle has a body of at most 0.5 x ATR
+  max_base: 5                 # halt of 1 to 5 candles
+  leg_min_atr: 1.5            # leg-out candle range of at least 1.5 x ATR  = normal zone
+  leg_strong_atr: 2.0         # at least 2.0 x ATR = strong zone (only strong zones allow direct entry)
+  bos_lookback: 20            # CONTROLLING zone = leg-out closes above the highest high of the 20 candles before the base
+  max_tests: 1                # fresh (0) or tested once (1) is fine
+  ema_len: 20                 # monthly EMA 20 (used for Monthly / 3-Month zones near the EMA)
+  ema_near_pct: 5             # zone counts as "near EMA 20" if EMA is inside the zone widened by 5%
+
+  # ---- location and orders ----
+  near_pct: 3.0               # price within 3% above the zone edge = "at the zone" (Green)
+  pink_distance_pct: 15       # price within 15% above a controlling zone = Pink (waiting)
+  pink_breakout_pct: 5        # price within 5% below a trendline / rectangle = Pink
+  stop_buffer_pct: 0.5        # stop is 0.5% below the zone's far edge
+  entry_buffer_pct: 0.1       # breakout / engulf entry is 0.1% above the candle close
+  min_rr: 2.0                 # minimum 2:1 to the opposing strong higher-time-frame supply zone
+  max_risk_pct: 12.0          # YOUR RISK APPETITE: if risk to the stop is wider than this, a deeper entry is planned
+  atl_near_pct: 10            # shortlisted stocks within 10% of their lifetime low get a "Near lifetime low" tag (information only)
+  near_high_pct: 5            # within 5% of the all-time high = "at / near LTH" (targets +25%, +35%, +50%)
+  lth_targets_pct: [25, 35, 50]
+
+  # ---- candle rules ----
+  wick_max: 0.20              # opposing wick of breakout / engulf candle at most 20% of its range
+  leg_body_ratio: 0.55        # "leg candle" = body is at least 55% of its range
+  engulf_min_body: 0.70       # green body covers at least 70% of the red body
+  engulf_timeframes: [W, D]   # Weekly (long term) and Daily (short term) engulf candles
+
+  # ---- trendline / rectangle ----
+  pivot_k: 2
+  tl_min_pivots: 3            # trendline needs 3 touches
+  tl_touch_tol: 0.015
+  tl_close_tol: 0.005
+  tl_min_span: 4
+  rect_min_points: 4          # rectangle needs 4 reversal points
+  rect_touch_tol: 0.015
+  rect_max_height_pct: 35
+  rect_min_bars_W: 8
+  rect_min_bars_M: 6
+  breakout_timeframes: [W, M]
+
+ranking:
+  min_score: 40               # setups below this score are not shortlisted
+  shortlist_size: 12

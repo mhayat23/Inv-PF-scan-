@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+data/manual/*.csv
+docs/*
+!docs/.gitkeep

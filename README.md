@@ -1,0 +1,91 @@
+# Trading Setup: investment Setup scanner
+
+Scans your PSX list (132 stocks, 10 portfolio slots) and your UAE Shariah list (30 stocks, 6 slots) after the
+close on the **last weekday of every week, month and quarter**, and publishes a results page with only the best
+high-probability setups. **Long only. No shorts.**
+
+This repo is the **investment Setup** only. The Swing Setup (six deck strategies) lives in its own repo.
+
+## What it does
+
+1. Finds **demand zones** on Weekly, Monthly and 3-Month charts (1 to 5 candle halt, then a strong move up).
+   - **Weekly:** only **controlling** zones count. Every other Weekly zone is ignored.
+   - **Monthly / 3-Month:** controlling zones, or zones near the monthly EMA 20.
+   - **Controlling** = the move out of the halt closed above the highest high of the 20 candles before the halt, the zone has not been broken, and it is fresh or tested only once.
+2. Looks for the four setups: demand zone entry, bullish engulf inside a zone, trendline breakout, rectangle breakout.
+3. Needs **2:1 or better** to the nearest opposing strong supply zone. If not, it plans a **deeper entry**; if that still fails, the trade is rejected.
+4. Scores each setup by the deck's probability enhancers (shown as dots) and ranks them.
+5. Fills your slots **gradually**: only setups that pass every rule, never more than **3 per sector (PSX)** or **2 per sector (UAE)**. Extra setups wait on the **Waiting list**.
+
+Shortlisted stocks within 10% of their lifetime low show an orange tag reading **Near lifetime low · X% above** (information only; it does not change the score or the action). "Lifetime" means since the first price Yahoo has. For a stock with under 24 months of history, a small grey line "since listing (under 24 months)" appears under the tag, because its lifetime low is only the low since it started trading.
+
+Flags: **Pink** = waiting (price not at a zone / breakout yet). **Green** = at a zone, breakout, or engulf formed. Green is "go and look at the chart"; it becomes a Buy only if every rule passes.
+
+Stocks with fewer than 24 monthly candles use **controlling Weekly zones only** and are marked "short history, lower confidence".
+
+## Set it up (about 10 minutes, no coding)
+
+1. On GitHub create a **new public repository** (GitHub Pages is free only for public repos).
+2. Upload everything in this folder (drag and drop the files and folders, including the `.github` folder).
+   - If GitHub skips the hidden `.github` folder: click **Add file > Create new file**, type `.github/workflows/scan.yml` as the name, and paste the text from `workflow-copy/scan.yml`.
+3. Go to **Settings > Pages** and set **Source** to **GitHub Actions**.
+4. Go to the **Actions** tab, open **investment Setup scan**, click **Run workflow**.
+5. When it finishes (a few minutes), your page is at `https://<your-user>.github.io/<repo-name>/`.
+
+After that it runs by itself every weekday at 14:00 UTC (19:00 Pakistan, 18:00 UAE). On most days it does nothing; on the last
+weekday of a week, month or quarter it scans and updates the page.
+
+## Your portfolio file: `portfolio.csv`
+
+The scanner cannot see your broker account. You tell it what you hold by editing `portfolio.csv` on GitHub (pencil icon):
+
+```
+market,ticker,status,entry,stop,date,note
+PSX,OGDC,open,100,92,2026-12-22,
+PSX,MEBL,pending,,,,limit order placed
+UAE,EMAAR,open,60,55,2026-12-22,
+```
+
+- `status`: `open` = bought, `pending` = limit order placed but not filled, `closed` = sold (or just delete the line).
+- `open` and `pending` both use a slot and count toward the sector limit.
+- `entry` and `stop` are optional. With them the page shows profit, R multiple, "2:1 reached, move stop to cost", and "stop breached".
+- When you close a position, set it to `closed`. The next scan lets a waiting setup in, **if it is still valid**.
+- Saving the file refreshes the page automatically.
+
+**The repo is public, so this file is public too.** Anyone who finds the repo can read your holdings. Leave out `entry`/`stop`/`date`/`note` if that matters to you.
+
+## Settings: `config.yml`
+
+Slots, sector limits, risk appetite (`max_risk_pct`), zone strictness, minimum score and more. Each setting has a comment.
+`max_risk_pct: 12` is **my default for your risk appetite**; change it to yours. `capital` lets you enter your amount to see the 10% per-stock limit.
+
+## Data and symbols: read this
+
+Prices come from Yahoo Finance through the `yfinance` library (free). The `yahoo` column in the two watchlist files holds the symbol
+(`OGDC.KA` for PSX, `.AE` for DFM, `.AD` for ADX). **These symbols were not checked against live data when the repo was built.**
+After the first run open the page and expand **Data coverage**: it lists every symbol with no data. Fix those in the CSV
+(search the stock on finance.yahoo.com to find the right symbol) and run again.
+If a stock is not on Yahoo at all, put a daily file `data/manual/<SYMBOL>.csv` (columns `Date,Open,High,Low,Close,Volume`) and set `provider: csv_dir` in `config.yml`
+(this switches all stocks to files, so use it only if you keep files for all of them).
+
+Sectors: PSX sectors for the first 43 stocks come from your list, the rest are my tags from company names; six PSX stocks and one UAE stock have no sector
+(they share one "Unclassified" bucket for the sector limit). Edit the `sector` column any time.
+
+## What this is and is not
+
+- It applies the deck's rules mechanically. Zones, trendlines and rectangles are found by code, so they will sometimes differ from what you would draw by hand. **Always look at the chart before ordering.**
+- It has **not been back-tested**, and it does not claim any win rate. The only numbers from the deck are the 2:1 minimum and the 18-36% yearly expectation.
+- The score is the share of probability enhancers met (60%), the room to the opposing zone (20%), zone freshness (10%) and the zone showing on more than one time frame (10%).
+- Not financial advice.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `config.yml` | all settings |
+| `portfolio.csv` | what you hold (you edit this) |
+| `data/watchlist_psx.csv`, `data/watchlist_uae.csv` | the stock lists |
+| `scanner/` | the code |
+| `tests/` | automatic checks (`python -m pytest tests`) |
+| `docs/` | the generated results page |
+| `.github/workflows/scan.yml` | the schedule |

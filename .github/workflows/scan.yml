@@ -1,0 +1,54 @@
+name: investment Setup scan
+
+on:
+  schedule:
+    # 14:00 UTC, Monday to Friday = 19:00 in Pakistan, 18:00 in the UAE: after both markets have closed.
+    # The scanner itself only runs a full scan on the last weekday of a week, a month or a quarter.
+    - cron: "0 14 * * 1-5"
+  workflow_dispatch:          # the "Run workflow" button (always scans)
+  push:
+    paths:                    # editing your holdings or settings refreshes the page
+      - "portfolio.csv"
+      - "config.yml"
+      - "data/watchlist_*.csv"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Scan
+        id: scan
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python -m scanner.run
+          else
+            python -m scanner.run --force
+          fi
+      - uses: actions/configure-pages@v5
+        if: steps.scan.outputs.skipped != 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.scan.outputs.skipped != 'true'
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        if: steps.scan.outputs.skipped != 'true'

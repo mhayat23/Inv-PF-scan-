@@ -1,0 +1,288 @@
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tests"))
+
+from scanner import data as D, engine as E, patterns as P, portfolio as PF, zones as Z  # noqa: E402
+from synth import candle, flat_bars, noise_bars, weekly_to_daily, zone_stock  # noqa: E402
+
+CFG = yaml.safe_load(open(ROOT / "config.yml"))
+p, hist = CFG["strategy"], CFG["history"]
+END = "2026-12-18"
+
+
+def weekly_df(bars):
+    d = weekly_to_daily(bars, END)
+    return D.to_tf(d, "W")
+
+
+# ---------------------------------------------------------------- calendar logic
+def test_scan_days():
+    assert D.is_scan_day(pd.Timestamp("2026-12-18"))[0]            # Friday
+    assert D.is_scan_day(pd.Timestamp("2026-12-31"))[1] == ["month", "quarter"]
+    assert not D.is_scan_day(pd.Timestamp("2026-12-16"))[0]        # Wednesday, mid month
+    assert not D.is_scan_day(pd.Timestamp("2026-12-19"))[0]        # Saturday
+    assert D.is_scan_day(pd.Timestamp("2027-01-29"))[1] == ["week", "month"]  # last weekday of Jan 2027 is Friday
+
+
+def test_unfinished_candle_is_dropped():
+    bars = zone_stock(1)
+    d = weekly_to_daily(bars, END)
+    wed = d[d.index <= "2026-12-16"]                                # scan on Wednesday: week not finished
+    W = D.completed(D.to_tf(wed, "W"), "W", wed.index[-1])
+    assert W.index[-1] == pd.Timestamp("2026-12-11")
+    M = D.completed(D.to_tf(d, "M"), "M", d.index[-1])
+    assert M.index[-1] == pd.Timestamp("2026-11-30")                # December not finished on 18 Dec
+
+
+# ---------------------------------------------------------------- zones
+def test_controlling_weekly_zone_found():
+    W = weekly_df(zone_stock(1))
+    zs = Z.qualifying_demand(Z.detect_zones(W, "W", p), "W", None, p)
+    assert any(z.controlling and z.strong and z.base_len == 3 for z in zs)
+
+
+def test_weekly_zone_that_is_not_controlling_is_ignored():
+    """Same halt and leg-out but the move never breaks the old swing high -> not controlling -> not used."""
+    rng = np.random.default_rng(3)
+    bars = noise_bars(70, 100, 2.5, rng)
+    px = bars[-1][3]
+    for _ in range(30):
+        c = px - 1.0
+        bars.append(candle(px, c, 0.4, 0.4)); px = c
+    for _ in range(3):
+        c = px + rng.uniform(-0.15, 0.15)
+        bars.append(candle(px, c, 0.3, 0.3)); px = c
+    bars.append(candle(px, px + 9.5, 0.2, 0.2, 2500))               # one strong candle, then stalls far below the swing high
+    px += 9.5
+    for _ in range(25):
+        c = px + rng.uniform(-0.4, 0.4)
+        bars.append(candle(px, c, 0.4, 0.4)); px = c
+    W = weekly_df(bars)
+    all_zones = Z.detect_zones(W, "W", p)
+    assert any(z.kind == "demand" and not z.controlling for z in all_zones)
+    assert not any(z.via for z in Z.qualifying_demand(all_zones, "W", None, p) if z.formed >= "2026-01-01")
+
+
+def test_broken_zone_is_dropped():
+    bars = zone_stock(1)
+    bars += [candle(bars[-1][3], bars[-1][3] - 6, 0.2, 0.2), candle(bars[-1][3] - 6, bars[-1][3] - 8, 0.2, 0.2)]
+    W = weekly_df(bars)
+    zs = Z.qualifying_demand(Z.detect_zones(W, "W", p), "W", None, p)
+    assert not any(z.formed == "2026-09-04" for z in zs)
+
+
+# ---------------------------------------------------------------- engine, planted zone
+def test_price_at_controlling_zone_is_green_with_a_valid_plan():
+    daily = weekly_to_daily(zone_stock(1), END)
+    r = E.analyse_stock(daily, p, hist)
+    assert r["flag"] == "green"
+    s = [x for x in r["signals"] if x["setup"] == "zone" and x["tf"] == "W"][0]
+    assert s["stop"] < s["entry"] < s["t1"]
+    assert abs(s["t1"] - (s["entry"] + 2 * (s["entry"] - s["stop"]))) < 1e-6
+    assert s["rr"] is None or s["rr"] >= 2
+
+
+def test_short_history_uses_weekly_zones_only():
+    bars = zone_stock(1)[-80:]                                       # about 80 weeks = under 24 monthly candles
+    daily = weekly_to_daily(bars, END)
+    r = E.analyse_stock(daily, p, hist)
+    assert r["short_history"] is True
+    assert all(s["zone_tf"] == "W" for s in r["signals"] if s["zone"])
+    assert all(s["lower_confidence"] for s in r["signals"])
+
+
+def test_not_enough_data():
+    r = E.analyse_stock(weekly_to_daily(zone_stock(1)[-40:], END), p, hist)
+    assert r["status"] == "not enough data"
+
+
+# ---------------------------------------------------------------- planning
+def test_rr_needs_deeper_entry_or_rejects():
+    plan, why = E.plan_trade(100, 95, [108], False, p, "limit")      # 8/5 = 1.6 -> deeper entry
+    assert plan and plan["order"] == "deeper_limit" and plan["entry"] < 100 and plan["rr"] >= 2
+    plan, why = E.plan_trade(100, 99.5, [100.8], False, p, "limit")  # supply almost on top of price
+    assert plan is None and "room" in why
+
+
+def test_risk_appetite_makes_entry_deeper():
+    plan, _ = E.plan_trade(100, 80, [], False, p, "limit")          # 20% risk, max 12%
+    assert plan["risk_pct"] <= p["max_risk_pct"] + 1e-6 and plan["order"] == "deeper_limit"
+
+
+def test_lth_targets():
+    plan, _ = E.plan_trade(100, 95, [], True, p, "limit")
+    assert plan["mode"].startswith("at or near") and len(plan["targets"]) == 4
+    assert abs(plan["targets"][-1] - 150) < 1e-6
+
+
+# ---------------------------------------------------------------- patterns
+def trendline_bars(break_volume=3000):
+    bars = noise_bars(30, 70, 1.0, np.random.default_rng(5))
+    pivots_at = {4: 100, 14: 94, 24: 88, 34: 82}
+    line = lambda t: 100 - 0.6 * (t - 4)
+    prev_c = 70.0
+    for t in range(4, 39):
+        d = min(abs(t - q) for q in pivots_at)
+        if t in pivots_at:
+            c = line(t) - 0.8
+            bars.append((prev_c, line(t), min(prev_c, c) - 0.3, c, 1000))
+        else:
+            c = line(t) - 2 - 1.2 * min(d, 5)
+            bars.append(candle(prev_c, c, 0.4, 0.4))
+        prev_c = c
+    c = line(39) + 2.0
+    bars.append((prev_c, c + 0.2, prev_c - 0.3, c, break_volume))
+    return bars
+
+
+def test_trendline_breakout_detected():
+    df = weekly_df(trendline_bars())
+    t = P.find_trendline(df, p)
+    assert t and t["broke"] and t["touches"] >= 3
+    ok, why = P.breakout_candle_ok(df, p)
+    assert ok, why
+
+
+def test_trendline_breakout_needs_volume():
+    df = weekly_df(trendline_bars(break_volume=500))
+    ok, why = P.breakout_candle_ok(df, p)
+    assert not ok and "volume" in why
+
+
+def test_two_point_line_is_not_a_trendline():
+    bars = noise_bars(30, 70, 1.0, np.random.default_rng(5))
+    prev = 70.0
+    for t in range(0, 20):
+        c = 90 - 0.5 * t - 3 - (2 if t not in (3, 12) else 0)
+        h = 90 - 0.5 * t if t in (3, 12) else c + 0.4
+        bars.append((prev, h, min(prev, c) - 0.3, c, 1000)); prev = c
+    bars.append((prev, 90, prev - 0.3, 89, 3000))
+    t = P.find_trendline(weekly_df(bars), p)
+    assert t is None or t["touches"] >= 3
+
+
+def test_rectangle_breakout_detected():
+    bars = noise_bars(30, 95, 1.0, np.random.default_rng(7))
+    highs = {3, 9, 15}
+    lows = {6, 12, 18}
+    prev = 95.0
+    for t in range(0, 21):
+        if t in highs:
+            c = 98.0; h = 100.0; l = 96.5
+        elif t in lows:
+            c = 92.5; h = 94.5; l = 90.0
+        else:
+            c = 95.0 + (1 if t % 2 else -1); h = c + 1.0; l = c - 1.0
+        bars.append((prev, max(h, prev), min(l, prev), c, 1000)); prev = c
+    bars.append((prev, 101.8, prev - 0.3, 101.5, 3000))
+    r = P.find_rectangle(weekly_df(bars), "W", p)
+    assert r and r["broke"] and r["touches"] >= 4
+
+
+def test_bullish_engulf_rules():
+    base = noise_bars(40, 100, 1.0, np.random.default_rng(2))
+    good = base + [(104, 104.3, 100.4, 100.6, 1000), (100.5, 104.25, 100.2, 104.1, 1500)]
+    df = weekly_df(good)
+    assert P.bullish_engulf(df, len(df) - 1, p)
+    long_wick = base + [(104, 104.3, 100.4, 100.6, 1000), (100.5, 106.5, 100.2, 104.1, 1500)]
+    df2 = weekly_df(long_wick)
+    assert P.bullish_engulf(df2, len(df2) - 1, p) is None          # upper wick above 20%
+    weak = base + [(104, 104.3, 100.4, 100.6, 1000), (101.9, 103.2, 101.7, 103.0, 1500)]
+    df3 = weekly_df(weak)
+    assert P.bullish_engulf(df3, len(df3) - 1, p) is None          # covers under 70% of the red body
+
+
+# ---------------------------------------------------------------- portfolio, sector caps, waiting list
+def fake_stock(t, sector, score, order="limit"):
+    return {"ticker": t, "name": t, "sector": sector, "short_history": False, "last_close": 10,
+            "signals": [{"score": score, "order": order}]}
+
+
+def pf(rows):
+    return pd.DataFrame(rows, columns=["market", "ticker", "status", "entry", "stop", "date", "note"])
+
+
+def test_sector_cap_and_waiting_list():
+    cfg = {"slots": 10, "max_per_sector": 3}
+    held = pf([["PSX", "LUCK", "open", "", "", "", ""], ["PSX", "FCCL", "open", "", "", "", ""],
+               ["PSX", "DGKC", "pending", "", "", "", ""], ["PSX", "OLD", "closed", "", "", "", ""]])
+    stocks = [fake_stock("LUCK", "Cement", 80), fake_stock("LUCK2", "x", 0)]
+    stocks = [fake_stock("MLCF", "Cement", 90), fake_stock("OGDC", "Oil", 70), fake_stock("FCCL", "Cement", 60)]
+    # holdings that are not in the scan still count for their sector through the watchlist sector map
+    for t, s in (("LUCK", "Cement"), ("DGKC", "Cement")):
+        stocks.append({"ticker": t, "name": t, "sector": s, "short_history": False, "last_close": 1, "signals": []})
+    a = PF.allocate("PSX", cfg, stocks, held, 40, 12)
+    by = {r["ticker"]: r for r in a["rows"]}
+    assert "sector full" in by["MLCF"]["action"]                    # Cement already 3/3
+    assert by["OGDC"]["action_kind"] == "buy"
+    assert by["FCCL"]["action_kind"] == "held"
+    assert a["used_before"] == 3
+
+
+def test_closing_a_holding_frees_the_sector():
+    cfg = {"slots": 10, "max_per_sector": 3}
+    held = pf([["PSX", "LUCK", "open", "", "", "", ""], ["PSX", "FCCL", "open", "", "", "", ""],
+               ["PSX", "DGKC", "closed", "", "", "", ""]])
+    stocks = [fake_stock("MLCF", "Cement", 90)] + [
+        {"ticker": t, "name": t, "sector": "Cement", "short_history": False, "last_close": 1, "signals": []}
+        for t in ("LUCK", "FCCL", "DGKC")]
+    a = PF.allocate("PSX", cfg, stocks, held, 40, 12)
+    assert a["rows"][0]["action_kind"] == "buy"
+
+
+def test_slots_full_and_uae_cap_of_two():
+    cfg = {"slots": 6, "max_per_sector": 2}
+    held = pf([["UAE", t, "open", "", "", "", ""] for t in ("EMAAR", "DIB")])
+    stocks = [{"ticker": t, "name": t, "sector": s, "short_history": False, "last_close": 1, "signals": []}
+              for t, s in (("EMAAR", "Real Estate"), ("DIB", "Banks"))]
+    stocks += [fake_stock("EMAARDEV", "Real Estate", 80), fake_stock("UPP", "Real Estate", 75),
+               fake_stock("DEWA", "Utilities", 70)]
+    a = PF.allocate("UAE", cfg, stocks, held, 40, 12)
+    by = {r["ticker"]: r["action_kind"] for r in a["rows"]}
+    assert by == {"EMAARDEV": "buy", "UPP": "wait", "DEWA": "buy"}  # Real Estate 2/2 after EMAAR + EMAARDEV
+    full = pf([["UAE", f"S{i}", "open", "", "", "", ""] for i in range(6)])
+    a2 = PF.allocate("UAE", cfg, [fake_stock("DEWA", "Utilities", 70)], full, 40, 12)
+    assert "slots are full" in a2["rows"][0]["action"]
+
+
+def test_unknown_sector_shares_one_bucket():
+    cfg = {"slots": 6, "max_per_sector": 2}
+    stocks = [fake_stock("A", "", 90), fake_stock("B", "", 80), fake_stock("C", "", 70)]
+    a = PF.allocate("UAE", cfg, stocks, pf([]), 40, 12)
+    assert [r["action_kind"] for r in a["rows"]] == ["buy", "buy", "wait"]
+
+
+# ---------------------------------------------------------------- lifetime low tag
+def test_near_lifetime_low_tag():
+    r = E.analyse_stock(weekly_to_daily(zone_stock(1), END), p, hist)
+    assert r["near_atl"] is True and 0 <= r["atl_dist_pct"] <= 10
+    rising = [candle(50 + i, 51 + i, 0.3, 0.3) for i in range(130)]
+    r2 = E.analyse_stock(weekly_to_daily(rising, END), p, hist)
+    assert r2["near_atl"] is False and r2["atl_dist_pct"] > 100
+
+
+def test_tag_travels_to_the_shortlist_row():
+    s = fake_stock("HUBC", "Power", 80)
+    s.update({"near_atl": True, "atl_dist_pct": 4.0})
+    a = PF.allocate("PSX", {"slots": 10, "max_per_sector": 3}, [s], pf([]), 40, 12)
+    assert a["rows"][0]["near_atl"] is True and a["rows"][0]["atl_dist_pct"] == 4.0
+
+
+def test_since_listing_line_only_for_short_history(tmp_path):
+    import importlib
+    R = importlib.import_module("scanner.report")
+    import inspect
+    src = inspect.getsource(R)
+    assert "since listing (under 24 months)" in src
+    assert 'r.get("short_history")' in src
+    s_short = fake_stock("ILP", "Textile", 80)
+    s_short.update({"near_atl": True, "atl_dist_pct": 9.0, "short_history": True})
+    a = PF.allocate("PSX", {"slots": 10, "max_per_sector": 3}, [s_short], pf([]), 40, 12)
+    assert a["rows"][0]["short_history"] is True and a["rows"][0]["near_atl"] is True
