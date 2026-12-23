@@ -13,6 +13,7 @@ This repo is the **investment Setup** only. The Swing Setup (six deck strategies
    - **Monthly / 3-Month:** controlling zones, or zones near the monthly EMA 20.
    - **Controlling** = the move out of the halt closed above the highest high of the 20 candles before the halt, the zone has not been broken, and it is fresh or tested only once.
 2. Looks for the four setups: demand zone entry, bullish engulf inside a zone, trendline breakout, rectangle breakout.
+   - A **direct demand-zone entry** needs a **fresh** zone (never tested). A bullish engulf or a breakout may use a zone that was tested once. (`zone_entry_max_tests` and `max_tests` in `config.yml`.)
 3. Needs **2:1 or better** to the nearest opposing strong supply zone. If not, it plans a **deeper entry**; if that still fails, the trade is rejected.
 4. Scores each setup by the deck's probability enhancers (shown as dots) and ranks them.
 5. Fills your slots **gradually**: only setups that pass every rule, never more than **3 per sector (PSX)** or **2 per sector (UAE)**. Extra setups wait on the **Waiting list**.

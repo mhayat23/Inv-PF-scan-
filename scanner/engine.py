@@ -170,6 +170,10 @@ def analyse_stock(daily: pd.DataFrame, p: dict, hist: dict) -> dict:
             if not z.strong:
                 rej("zone", z.tf, "zone is not strong (leg-out under 2 x ATR): enter only on an engulf or breakout")
                 continue
+            if z.tests > p.get("zone_entry_max_tests", 0):
+                rej("zone", z.tf, "zone has been tested before: a direct zone entry needs a fresh zone "
+                                  "(a bullish engulf or a breakout is still allowed here)")
+                continue
             entry = min(z.proximal, price)
             stop = z.distal * (1 - p["stop_buffer_pct"] / 100)
             plan, why = plan_trade(entry, stop, supplies, near_high, p, "limit")

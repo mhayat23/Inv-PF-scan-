@@ -286,3 +286,16 @@ def test_since_listing_line_only_for_short_history(tmp_path):
     s_short.update({"near_atl": True, "atl_dist_pct": 9.0, "short_history": True})
     a = PF.allocate("PSX", {"slots": 10, "max_per_sector": 3}, [s_short], pf([]), 40, 12)
     assert a["rows"][0]["short_history"] is True and a["rows"][0]["near_atl"] is True
+
+
+def test_direct_zone_entry_needs_a_fresh_zone_but_engulf_and_breakout_do_not():
+    daily = weekly_to_daily(zone_stock(1), END)
+    # the synthetic zone is fresh, so the default rule (0 tests allowed) keeps the zone entry
+    r = E.analyse_stock(daily, p, hist)
+    assert any(x["setup"] == "zone" for x in r["signals"])
+    # a rule that no zone can pass (-1) removes the direct zone entry, keeps the stock green, and says why
+    strict = dict(p, zone_entry_max_tests=-1)
+    r2 = E.analyse_stock(daily, strict, hist)
+    assert not any(x["setup"] == "zone" for x in r2["signals"])
+    assert r2["flag"] == "green"
+    assert any("tested before" in x["reason"] for x in r2["rejected"])

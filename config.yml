@@ -37,7 +37,8 @@ strategy:
   leg_min_atr: 1.5            # leg-out candle range of at least 1.5 x ATR  = normal zone
   leg_strong_atr: 2.0         # at least 2.0 x ATR = strong zone (only strong zones allow direct entry)
   bos_lookback: 20            # CONTROLLING zone = leg-out closes above the highest high of the 20 candles before the base
-  max_tests: 1                # fresh (0) or tested once (1) is fine
+  max_tests: 1                # fresh (0) or tested once (1) is fine for the zone price reacts from (engulf, breakout)
+  zone_entry_max_tests: 0     # a direct demand-zone entry needs a FRESH zone (0 = never tested). Engulf and breakout setups may use a tested zone
   ema_len: 20                 # monthly EMA 20 (used for Monthly / 3-Month zones near the EMA)
   ema_near_pct: 5             # zone counts as "near EMA 20" if EMA is inside the zone widened by 5%
 
