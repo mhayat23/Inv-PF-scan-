@@ -23,6 +23,16 @@ markets:
     currency: USD
     panel_note: "Shariah labels are my estimate from each company's business type only. Debt and interest ratios change every quarter, so check each stock on Zoya or Musaffa before you buy."
 
+  CRYPTO:
+    label: "Crypto & Commodities"
+    watchlist: data/watchlist_crypto.csv
+    slots: 3
+    max_per_sector: 2         # my default: crypto moves together, so at most 2 crypto positions. Change it here if you want another limit
+    currency: USD
+    asset_word: instrument
+    calendar_247: true        # crypto trades 7 days a week: weeks close on Sunday (UTC), today's unfinished daily candle is ignored
+    panel_note: "Prices come from Yahoo Finance. Gold, Silver and WTI are the continuous futures contracts (GC=F, SI=F, CL=F), which can differ a little from spot and show small gaps when the contract rolls. HYPEUSD uses Yahoo's symbol HYPE32196-USD is a young coin: if Yahoo has under 24 months of history it uses controlling Weekly zones only and is flagged short history."
+  
 # Capital rule from the deck: max 10% of the capital you plan to invest in the next 6 months in one stock.
 # Put your amount here to see the maximum per stock on the page (leave null to hide).
 capital:
@@ -30,6 +40,7 @@ capital:
   PSX: null
   UAE: null
   US: null
+  CRYPTO: null
 
 history:
   min_weekly_candles: 60      # fewer than this: stock is skipped ("not enough data")

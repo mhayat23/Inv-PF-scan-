@@ -40,7 +40,7 @@ def run_market(name: str, mcfg: dict, cfg: dict, pf: pd.DataFrame, asof: pd.Time
                 res["last_close"] = float(df["close"].iloc[-1])
                 stale.append(row["ticker"])
             else:
-                res.update(E.analyse_stock(df, cfg["strategy"], cfg["history"]))
+                res.update(E.analyse_stock(df, cfg["strategy"], cfg["history"], bool(mcfg.get("calendar_247")), asof))
                 if res["status"] == "not enough data":
                     too_short.append(row["ticker"])
                 if res["short_history"]:
@@ -75,13 +75,15 @@ def main():
 
     cfg = yaml.safe_load(open(args.config, encoding="utf-8"))
     asof = pd.Timestamp(args.asof) if args.asof else pd.Timestamp(datetime.now(timezone.utc).date())
-    scan_day, why = D.is_scan_day(asof)
+    any247 = any(m.get("calendar_247") for m in cfg["markets"].values())
+    scan_day, why = D.is_scan_day(asof, any247)
     if not scan_day and not args.force:
         print(f"{asof.date()} is not the last weekday of a week, month or quarter: nothing to scan.")
         set_output("skipped", "true")
         return
     set_output("skipped", "false")
-    why_txt = ", ".join(f"last day of the {w}" for w in why) if why else "manual run"
+    names = {"247week": "first weekday after the Sunday close (crypto week)", "247month": "first weekday after the month close (crypto month)"}
+    why_txt = ", ".join(names.get(w, f"last day of the {w}") for w in why) if why else "manual run"
 
     pf = PF.load_portfolio(args.portfolio)
     markets = {}

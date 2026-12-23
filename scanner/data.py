@@ -9,6 +9,7 @@ import pandas as pd
 
 OHLCV = ["open", "high", "low", "close", "volume"]
 RULES = {"W": "W-FRI", "M": "ME", "Q": "QE"}
+RULES_247 = {"W": "W-SUN", "M": "ME", "Q": "QE"}   # markets that trade 7 days a week: the week closes on Sunday
 
 
 def load_watchlist(path: str | Path) -> pd.DataFrame:
@@ -76,11 +77,11 @@ def fetch(symbols: list[str], provider: str, manual_dir: str):
     return fetch_yfinance(symbols)
 
 
-def to_tf(daily: pd.DataFrame, tf: str) -> pd.DataFrame:
+def to_tf(daily: pd.DataFrame, tf: str, calendar: bool = False) -> pd.DataFrame:
     if tf == "D":
         return daily.copy()
     agg = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
-    return daily.resample(RULES[tf]).agg(agg).dropna(subset=["open", "close"])
+    return daily.resample((RULES_247 if calendar else RULES)[tf]).agg(agg).dropna(subset=["open", "close"])
 
 
 def last_bday_on_or_before(ts: pd.Timestamp) -> pd.Timestamp:
@@ -90,7 +91,7 @@ def last_bday_on_or_before(ts: pd.Timestamp) -> pd.Timestamp:
     return ts
 
 
-def completed(tf_df: pd.DataFrame, tf: str, last_daily: pd.Timestamp) -> pd.DataFrame:
+def completed(tf_df: pd.DataFrame, tf: str, last_daily: pd.Timestamp, calendar: bool = False) -> pd.DataFrame:
     """Drop the newest Weekly / Monthly / 3-Month candle unless that period has really finished.
 
     A period is finished when the last daily bar we have is on or after the period's last weekday
@@ -99,17 +100,29 @@ def completed(tf_df: pd.DataFrame, tf: str, last_daily: pd.Timestamp) -> pd.Data
     if tf == "D" or tf_df.empty:
         return tf_df
     end = tf_df.index[-1]
-    if last_daily >= last_bday_on_or_before(end):
+    # 24/7 markets: a period is only finished when its real last calendar day (Sunday, month end, quarter end) is in
+    if last_daily >= (end if calendar else last_bday_on_or_before(end)):
         return tf_df
     return tf_df.iloc[:-1]
 
 
-def is_scan_day(today: pd.Timestamp) -> tuple[bool, list[str]]:
-    """True on the last weekday of the week, month or quarter."""
+def is_scan_day(today: pd.Timestamp, calendar: bool = False) -> tuple[bool, list[str]]:
+    """True on the last weekday of the week, month or quarter.
+
+    With calendar=True (a 24/7 market such as crypto is configured) it is also true on the first weekday after a
+    Sunday / month-end / quarter-end close, because that is when those candles are finished."""
     today = pd.Timestamp(today).normalize()
     reasons = []
     if today.weekday() >= 5:
         return False, reasons
+    if calendar:
+        if today.weekday() == 0:
+            reasons.append("247week")
+        first = today.replace(day=1)
+        while first.weekday() >= 5:
+            first += pd.Timedelta(days=1)
+        if today == first:
+            reasons.append("247month")
     if today.weekday() == 4:
         reasons.append("week")
     month_end = today + pd.offsets.MonthEnd(0)

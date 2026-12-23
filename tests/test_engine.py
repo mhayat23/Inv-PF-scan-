@@ -319,3 +319,54 @@ def test_note_travels_to_the_shortlist_row():
     s["note"] = "Shariah: likely OK"
     a = PF.allocate("US", {"slots": 6, "max_per_sector": 2}, [s], pf([]), 40, 12)
     assert a["rows"][0]["note"] == "Shariah: likely OK"
+
+
+# ---------------------------------------------------------------- crypto and commodities tab (24/7 market)
+def test_crypto_market_settings_and_watchlist():
+    wl = D.load_watchlist(ROOT / "data" / "watchlist_crypto.csv")
+    assert list(wl["ticker"]) == ["BTCUSD", "ETHUSD", "BNBUSD", "SOLUSD", "NEARUSD", "LINKUSD", "HYPEUSD",
+                                  "GOLD", "SILVER", "WTI"]
+    assert wl["yahoo"].is_unique and (wl["sector"].str.strip() != "").all()
+    c = CFG["markets"]["CRYPTO"]
+    assert c["slots"] == 3 and c["calendar_247"] is True and c["currency"] == "USD"
+
+
+def test_247_week_closes_on_sunday_and_month_on_its_real_last_day():
+    idx = pd.date_range("2026-11-02", "2026-12-20", freq="D")        # Mon 2 Nov .. Sun 20 Dec, includes weekends
+    d = pd.DataFrame({"open": 100.0, "high": 101.0, "low": 99.0, "close": 100.5, "volume": 1.0}, index=idx)
+    Wk = D.to_tf(d, "W", True)
+    assert Wk.index[-1] == pd.Timestamp("2026-12-20") and Wk.index[-1].weekday() == 6
+    # Sunday 20 Dec is in: week finished; on Friday 18 Dec it was not
+    assert D.completed(Wk, "W", pd.Timestamp("2026-12-20"), True).index[-1] == pd.Timestamp("2026-12-20")
+    fri = d[d.index <= "2026-12-18"]
+    assert D.completed(D.to_tf(fri, "W", True), "W", fri.index[-1], True).index[-1] == pd.Timestamp("2026-12-13")
+    # November really ends on Monday 30 Nov, so on Friday 27 Nov it is not finished yet
+    nov = d[d.index <= "2026-11-27"]
+    assert D.completed(D.to_tf(nov, "M", True), "M", nov.index[-1], True).empty
+    # for a stock market, last weekday logic stays as before (Fri 29 May 2026 closes May even though May 31 is Sunday)
+    may = pd.date_range("2026-04-01", "2026-05-29", freq="B")
+    dm = pd.DataFrame({"open": 1.0, "high": 2.0, "low": 0.5, "close": 1.5, "volume": 1.0}, index=may)
+    assert D.completed(D.to_tf(dm, "M"), "M", dm.index[-1]).index[-1] == pd.Timestamp("2026-05-31")
+
+
+def test_247_scan_days_add_monday_and_first_weekday_of_month():
+    assert D.is_scan_day(pd.Timestamp("2026-12-21"), True)[1] == ["247week"]       # Monday
+    assert not D.is_scan_day(pd.Timestamp("2026-12-21"))[0]                         # without a 24/7 market: no scan
+    assert D.is_scan_day(pd.Timestamp("2027-02-01"), True)[1] == ["247week", "247month"]  # Monday 1 Feb
+    assert D.is_scan_day(pd.Timestamp("2026-12-01"), True)[1] == ["247month"]        # Tuesday 1 Dec
+    assert D.is_scan_day(pd.Timestamp("2026-10-01"), True)[1] == ["247month"]        # Thursday
+    assert D.is_scan_day(pd.Timestamp("2027-03-01"), True)[1] == ["247week", "247month"]
+    assert D.is_scan_day(pd.Timestamp("2027-05-03"), True)[1] == ["247week", "247month"]  # 1 May is Saturday
+
+
+def test_247_market_ignores_todays_unfinished_daily_candle():
+    bars = zone_stock(1)
+    d = weekly_to_daily(bars, END)
+    today = d.index[-1] + pd.Timedelta(days=1)
+    spike = d.iloc[[-1]].copy()
+    spike.index = [today]
+    spike[["open", "high", "low", "close"]] = 1e-3                  # absurd partial candle dated "today"
+    d2 = pd.concat([d, spike])
+    r = E.analyse_stock(d2, p, hist, True, today)
+    assert r["last_date"] == str(d.index[-1].date())
+    assert r["last_close"] == round(float(d["close"].iloc[-1]), 4)

@@ -93,6 +93,8 @@ def panel(market: str, m: dict, active: bool) -> str:
     cfg, alloc = m["cfg"], m["alloc"]
     slots, cap = cfg["slots"], cfg["max_per_sector"]
     cur = cfg.get("currency", "")
+    asset = cfg.get("asset_word", "stock")
+    Asset = asset.capitalize()
     rows = alloc["rows"]
     buys = [r for r in rows if r["action_kind"] == "buy"]
     waits = [r for r in rows if r["action_kind"] == "wait"]
@@ -101,11 +103,11 @@ def panel(market: str, m: dict, active: bool) -> str:
 
     kpi = f"""<div class="kpis">
 <div class="k"><b>{held_n} / {slots}</b><span>slots used ({slots - held_n} open; {len(buys)} planned from this scan)</span></div>
-<div class="k"><b>{len(rows)}</b><span>shortlisted setups &middot; {m['n_scanned']} of {m['n_total']} stocks scanned</span></div>
+<div class="k"><b>{len(rows)}</b><span>shortlisted setups &middot; {m['n_scanned']} of {m['n_total']} {asset}s scanned</span></div>
 <div class="k pk"><b>{m['n_pink']}</b><span>Pink &middot; waiting for zone / breakout</span></div>
 <div class="k gr"><b>{m['n_green']}</b><span>Green &middot; at zone / breakout / engulf</span></div></div>"""
     if m.get("max_per_stock"):
-        kpi += f'<p class="foot" style="margin:-8px 0 14px">Maximum per stock (10% rule): <b>{cur} {m["max_per_stock"]:,.0f}</b></p>'
+        kpi += f'<p class="foot" style="margin:-8px 0 14px">Maximum per {asset} (10% rule): <b>{cur} {m["max_per_stock"]:,.0f}</b></p>'
 
     if cfg.get("panel_note"):
         kpi += f'<p class="foot" style="margin:-4px 0 14px">{esc(cfg["panel_note"])}</p>'
@@ -128,7 +130,7 @@ def panel(market: str, m: dict, active: bool) -> str:
                      f'<td class="num">{esc(h.get("entry") or "-")}</td><td class="num sl">{esc(h.get("stop") or "-")}</td>'
                      f'<td class="num">{num(h.get("last_close"))}</td><td class="num">{h.get("pnl_pct", "-")}</td>'
                      f'<td class="num">{h.get("r_multiple", "-")}</td><td>{alert}</td></tr>')
-        hold_html = ('<h2>Your holdings</h2><div class="card"><table><thead><tr><th>Stock</th><th class="num">Entry</th>'
+        hold_html = (f'<h2>Your holdings</h2><div class="card"><table><thead><tr><th>{Asset}</th><th class="num">Entry</th>'
                      '<th class="num">Stop</th><th class="num">Last close</th><th class="num">P/L %</th>'
                      f'<th class="num">R</th><th>Alert</th></tr></thead><tbody>{body}</tbody></table></div>')
 
@@ -162,7 +164,7 @@ def panel(market: str, m: dict, active: bool) -> str:
                      f'<td class="num">{rr}<small>{esc(s["mode"])}</small></td>'
                      f'<td>{pips(s["enh_k"], s["enh_n"])}</td><td class="num">{r["score"]:.0f}</td>'
                      f'<td><span class="tag {kind}">{esc(r["action"])}</span></td></tr>')
-        return (f'<h2>{title}</h2><div class="card"><table><thead><tr><th>#</th><th>Stock</th><th>Setup</th>'
+        return (f'<h2>{title}</h2><div class="card"><table><thead><tr><th>#</th><th>{Asset}</th><th>Setup</th>'
                 f'<th class="num">Entry</th><th class="num">Stop</th><th class="num">Target 1 (2:1)</th>'
                 f'<th class="num">Room to zone</th><th>Enhancers</th><th class="num">Score</th><th>Action</th></tr></thead>'
                 f'<tbody>{body}</tbody></table></div>')
@@ -212,7 +214,7 @@ def panel(market: str, m: dict, active: bool) -> str:
 def render(markets: dict, meta: dict, out_dir: str):
     tabs, panels = "", ""
     for i, (name, m) in enumerate(markets.items()):
-        tabs += f'<button class="tab{" active" if i == 0 else ""}" data-p="{name}">{name} &middot; {m["cfg"]["slots"]} slots</button>'
+        tabs += f'<button class="tab{" active" if i == 0 else ""}" data-p="{name}">{esc(m["cfg"].get("label", name))} &middot; {m["cfg"]["slots"]} slots</button>'
         panels += panel(name, m, i == 0)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Setup: investment Setup</title><style>{CSS}</style></head><body>

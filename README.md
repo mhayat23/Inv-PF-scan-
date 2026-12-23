@@ -92,6 +92,16 @@ Sectors: PSX sectors for the first 43 stocks come from your list, the rest are m
 | `docs/` | the generated results page |
 | `.github/workflows/scan.yml` | the schedule |
 
+## Crypto and commodities tab (3 slots)
+
+`data/watchlist_crypto.csv` holds BTCUSD, ETHUSD, BNBUSD, SOLUSD, NEARUSD, LINKUSD, HYPEUSD, GOLD, SILVER and WTI. The tab is "Crypto & Commodities", 3 slots, prices in USD. In `portfolio.csv` and in the settings this market is called `CRYPTO`, for example `CRYPTO,BTCUSD,open,72000,66000,2026-12-23,`.
+- **Limit per sector:** I set 2 (my default, you did not give one). The groups are Crypto, Precious Metals and Oil, so at most 2 crypto positions. Change `max_per_sector` under `CRYPTO` in `config.yml`.
+- **Data:** Yahoo Finance. Gold, Silver and WTI are the continuous futures contracts (`GC=F`, `SI=F`, `CL=F`), not spot, so they can differ slightly and show a small gap when the contract rolls. HYPEUSD uses Yahoo's symbol `HYPE32196-USD`. If a symbol is missing, the Data coverage panel names it.
+- **Crypto never closes**, so this tab uses `calendar_247: true`: the Weekly candle closes on Sunday (UTC), the Monthly and 3-Month candles close on their real last calendar day, and today's unfinished daily candle is ignored.
+- **When it scans:** besides the last weekday of a week, month or quarter, the scanner also runs on Mondays and on the first weekday of a month, because that is when a crypto week or month has just finished. A Friday run uses the previous week's finished candle for this tab.
+- **Short history:** a young coin such as HYPE with under 24 months of Monthly candles uses controlling Weekly zones only and is flagged "short history".
+- **Wide zones:** crypto zones are often wide. With `max_risk_pct: 12` the scanner then plans a deeper limit entry, which may not fill. This setting is shared by all tabs.
+
 ## US stocks and the Shariah note
 
 `data/watchlist_us.csv` holds 47 US stocks (plain Yahoo symbols such as `AAPL`, prices in USD). The `note` column shows a small label under each stock on the page:

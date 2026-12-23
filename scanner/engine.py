@@ -104,16 +104,20 @@ def ema_state(df: pd.DataFrame, n: int):
 
 
 # ------------------------------------------------------------------ one stock
-def analyse_stock(daily: pd.DataFrame, p: dict, hist: dict) -> dict:
+def analyse_stock(daily: pd.DataFrame, p: dict, hist: dict, calendar: bool = False, asof=None) -> dict:
+    if calendar and asof is not None:
+        daily = daily[daily.index < pd.Timestamp(asof).normalize()]   # today's candle is still forming: leave it out
+        if daily.empty:
+            return {"status": "no data", "signals": [], "rejected": [], "flag": "none", "short_history": False}
     last_daily = daily.index[-1]
     price = float(daily["close"].iloc[-1])
     out = {"last_close": round(price, 4), "last_date": str(last_daily.date()), "status": "ok",
            "short_history": False, "flag": "none", "flag_reason": "", "signals": [], "rejected": [],
            "zones_found": 0}
 
-    W = D.completed(D.to_tf(daily, "W"), "W", last_daily)
-    M = D.completed(D.to_tf(daily, "M"), "M", last_daily)
-    Q = D.completed(D.to_tf(daily, "Q"), "Q", last_daily)
+    W = D.completed(D.to_tf(daily, "W", calendar), "W", last_daily, calendar)
+    M = D.completed(D.to_tf(daily, "M", calendar), "M", last_daily, calendar)
+    Q = D.completed(D.to_tf(daily, "Q", calendar), "Q", last_daily, calendar)
     atl = float(daily["low"].min())
     out["atl_dist_pct"] = round((price / atl - 1) * 100, 1)
     out["near_atl"] = bool(out["atl_dist_pct"] <= p.get("atl_near_pct", 10))
