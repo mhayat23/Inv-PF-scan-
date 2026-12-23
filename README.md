@@ -62,7 +62,7 @@ Slots, sector limits, risk appetite (`max_risk_pct`), zone strictness, minimum s
 ## Data and symbols: read this
 
 Prices come from Yahoo Finance through the `yfinance` library (free). The `yahoo` column in the two watchlist files holds the symbol
-(`OGDC.KA` for PSX, `.AE` for DFM, `.AD` for ADX). **These symbols were not checked against live data when the repo was built.**
+(`OGDC.KA` for PSX, and `.AE` for every UAE stock, DFM and ADX alike). **These symbols were not checked against live data when the repo was built.**
 After the first run open the page and expand **Data coverage**: it lists every symbol with no data. Fix those in the CSV
 (search the stock on finance.yahoo.com to find the right symbol) and run again.
 If a stock is not on Yahoo at all, put a daily file `data/manual/<SYMBOL>.csv` (columns `Date,Open,High,Low,Close,Volume`) and set `provider: csv_dir` in `config.yml`
