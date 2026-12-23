@@ -30,8 +30,10 @@ markets:
     max_per_sector: 2         # my default: crypto moves together, so at most 2 crypto positions. Change it here if you want another limit
     currency: USD
     asset_word: instrument
+    strategy:                 # settings for this tab only (everything else comes from the strategy block below)
+      max_risk_pct: 25.0      # my default for crypto: zones are wider, so a risk up to 25% to the stop is accepted before a deeper entry is planned (the other tabs use 12)
     calendar_247: true        # crypto trades 7 days a week: weeks close on Sunday (UTC), today's unfinished daily candle is ignored
-    panel_note: "Prices come from Yahoo Finance. Gold, Silver and WTI are the continuous futures contracts (GC=F, SI=F, CL=F), which can differ a little from spot and show small gaps when the contract rolls. HYPEUSD uses Yahoo's symbol HYPE32196-USD is a young coin: if Yahoo has under 24 months of history it uses controlling Weekly zones only and is flagged short history."
+    panel_note: "Prices come from Yahoo Finance. Gold, Silver and WTI are the continuous futures contracts (GC=F, SI=F, CL=F), which can differ a little from spot and show small gaps when the contract rolls."
   
 # Capital rule from the deck: max 10% of the capital you plan to invest in the next 6 months in one stock.
 # Put your amount here to see the maximum per stock on the page (leave null to hide).

@@ -324,7 +324,7 @@ def test_note_travels_to_the_shortlist_row():
 # ---------------------------------------------------------------- crypto and commodities tab (24/7 market)
 def test_crypto_market_settings_and_watchlist():
     wl = D.load_watchlist(ROOT / "data" / "watchlist_crypto.csv")
-    assert list(wl["ticker"]) == ["BTCUSD", "ETHUSD", "BNBUSD", "SOLUSD", "NEARUSD", "LINKUSD", "HYPEUSD",
+    assert list(wl["ticker"]) == ["BTCUSD", "ETHUSD", "BNBUSD", "SOLUSD", "NEARUSD",
                                   "GOLD", "SILVER", "WTI"]
     assert wl["yahoo"].is_unique and (wl["sector"].str.strip() != "").all()
     c = CFG["markets"]["CRYPTO"]
@@ -370,3 +370,13 @@ def test_247_market_ignores_todays_unfinished_daily_candle():
     r = E.analyse_stock(d2, p, hist, True, today)
     assert r["last_date"] == str(d.index[-1].date())
     assert r["last_close"] == round(float(d["close"].iloc[-1]), 4)
+
+
+def test_crypto_tab_has_its_own_risk_setting():
+    own = {**CFG["strategy"], **(CFG["markets"]["CRYPTO"].get("strategy") or {})}
+    assert own["max_risk_pct"] == 25.0 and CFG["strategy"]["max_risk_pct"] == 12.0
+    # a zone with 20% risk to the stop: the shared 12% plans a deeper entry, the crypto 25% takes it as it is
+    shared, _ = E.plan_trade(100, 80, [], False, CFG["strategy"], "limit")
+    crypto, _ = E.plan_trade(100, 80, [], False, own, "limit")
+    assert shared["entry"] > 80 and shared["entry"] < 100 and round(shared["entry"], 2) == round(80 / 0.88, 2)
+    assert crypto["entry"] == 100

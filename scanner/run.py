@@ -40,7 +40,7 @@ def run_market(name: str, mcfg: dict, cfg: dict, pf: pd.DataFrame, asof: pd.Time
                 res["last_close"] = float(df["close"].iloc[-1])
                 stale.append(row["ticker"])
             else:
-                res.update(E.analyse_stock(df, cfg["strategy"], cfg["history"], bool(mcfg.get("calendar_247")), asof))
+                res.update(E.analyse_stock(df, {**cfg["strategy"], **(mcfg.get("strategy") or {})}, cfg["history"], bool(mcfg.get("calendar_247")), asof))
                 if res["status"] == "not enough data":
                     too_short.append(row["ticker"])
                 if res["short_history"]:
