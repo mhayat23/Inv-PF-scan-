@@ -69,7 +69,8 @@ def allocate(market: str, cfg: dict, stocks: list[dict], pf: pd.DataFrame, min_s
         rows.append({"ticker": t, "name": s["name"], "sector": sec, "sector_known": bool(s["sector"].strip()),
                      "action": action, "action_kind": kind, "signal": best, "score": score,
                      "short_history": s["short_history"], "last_close": s["last_close"],
-                     "near_atl": s.get("near_atl", False), "atl_dist_pct": s.get("atl_dist_pct")})
+                     "near_atl": s.get("near_atl", False), "atl_dist_pct": s.get("atl_dist_pct"),
+                     "note": s.get("note", "")})
 
     # sector counts shown on the page include the buys planned in this run
     sector_rows = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))

@@ -16,6 +16,12 @@ markets:
     slots: 6
     max_per_sector: 2         # UAE is capped at 2 per sector
     currency: AED
+  US:
+    watchlist: data/watchlist_us.csv
+    slots: 6
+    max_per_sector: 2         # my default (the same as UAE). Change it here if you want another limit
+    currency: USD
+    panel_note: "Shariah labels are my estimate from each company's business type only. Debt and interest ratios change every quarter, so check each stock on Zoya or Musaffa before you buy."
 
 # Capital rule from the deck: max 10% of the capital you plan to invest in the next 6 months in one stock.
 # Put your amount here to see the maximum per stock on the page (leave null to hide).
@@ -23,6 +29,7 @@ capital:
   max_position_pct: 10
   PSX: null
   UAE: null
+  US: null
 
 history:
   min_weekly_candles: 60      # fewer than this: stock is skipped ("not enough data")

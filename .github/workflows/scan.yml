@@ -5,6 +5,8 @@ on:
     # 14:00 UTC, Monday to Friday = 19:00 in Pakistan, 18:00 in the UAE: after both markets have closed.
     # The scanner itself only runs a full scan on the last weekday of a week, a month or a quarter.
     - cron: "0 14 * * 1-5"
+    # 22:00 UTC, Monday to Friday = after the US market has closed (21:00 UTC in winter, 20:00 UTC in summer)
+    - cron: "0 22 * * 1-5"
   workflow_dispatch:          # the "Run workflow" button (always scans)
   push:
     paths:                    # editing your holdings or settings refreshes the page

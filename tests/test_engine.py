@@ -299,3 +299,23 @@ def test_direct_zone_entry_needs_a_fresh_zone_but_engulf_and_breakout_do_not():
     assert not any(x["setup"] == "zone" for x in r2["signals"])
     assert r2["flag"] == "green"
     assert any("tested before" in x["reason"] for x in r2["rejected"])
+
+
+def test_us_watchlist_and_market_settings():
+    import yaml as _y
+    wl = D.load_watchlist(Path(__file__).resolve().parent.parent / "data" / "watchlist_us.csv")
+    assert len(wl) == 47 and wl["ticker"].is_unique
+    assert (wl["yahoo"] == wl["ticker"]).all()                 # plain Yahoo symbols
+    assert (wl["sector"].str.strip() != "").all()
+    assert wl["note"].str.startswith("Shariah: ").all()
+    assert {n.split(" (")[0] for n in wl["note"]} == {"Shariah: likely OK", "Shariah: check", "Shariah: likely NOT"}
+    cfg = _y.safe_load(open(Path(__file__).resolve().parent.parent / "config.yml", encoding="utf-8"))
+    us = cfg["markets"]["US"]
+    assert us["slots"] == 6 and us["max_per_sector"] == 2 and us["currency"] == "USD"
+
+
+def test_note_travels_to_the_shortlist_row():
+    s = fake_stock("PLTR", "Software", 80)
+    s["note"] = "Shariah: likely OK"
+    a = PF.allocate("US", {"slots": 6, "max_per_sector": 2}, [s], pf([]), 40, 12)
+    assert a["rows"][0]["note"] == "Shariah: likely OK"

@@ -14,7 +14,7 @@ RULES = {"W": "W-FRI", "M": "ME", "Q": "QE"}
 def load_watchlist(path: str | Path) -> pd.DataFrame:
     df = pd.read_csv(path, dtype=str, keep_default_na=False)
     df["weight"] = pd.to_numeric(df["weight"], errors="coerce")
-    for col in ("sector", "yahoo", "name", "tier"):
+    for col in ("sector", "yahoo", "name", "tier", "note"):
         if col not in df.columns:
             df[col] = ""
     df["ticker"] = df["ticker"].str.strip().str.upper()

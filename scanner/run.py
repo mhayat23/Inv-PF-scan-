@@ -31,7 +31,7 @@ def run_market(name: str, mcfg: dict, cfg: dict, pf: pd.DataFrame, asof: pd.Time
     results, short, too_short, stale = [], [], [], []
     for _, row in wl.iterrows():
         res = {"ticker": row["ticker"], "name": row["name"], "sector": row["sector"], "weight": row["weight"],
-               "tier": row["tier"], "symbol": row["yahoo"], "signals": [], "rejected": [], "flag": "none",
+               "tier": row["tier"], "note": row["note"], "symbol": row["yahoo"], "signals": [], "rejected": [], "flag": "none",
                "short_history": False, "last_close": None, "status": "no data"}
         df = prices.get(row["yahoo"])
         if df is not None and len(df):

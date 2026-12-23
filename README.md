@@ -1,6 +1,6 @@
 # Trading Setup: investment Setup scanner
 
-Scans your PSX list (132 stocks, 10 portfolio slots) and your UAE Shariah list (30 stocks, 6 slots) after the
+Scans your PSX list (132 stocks, 10 portfolio slots), your UAE Shariah list (30 stocks, 6 slots) and your US list (47 stocks, 6 slots) after the
 close on the **last weekday of every week, month and quarter**, and publishes a results page with only the best
 high-probability setups. **Long only. No shorts.**
 
@@ -16,7 +16,7 @@ This repo is the **investment Setup** only. The Swing Setup (six deck strategies
    - A **direct demand-zone entry** needs a **fresh** zone (never tested). A bullish engulf or a breakout may use a zone that was tested once. (`zone_entry_max_tests` and `max_tests` in `config.yml`.)
 3. Needs **2:1 or better** to the nearest opposing strong supply zone. If not, it plans a **deeper entry**; if that still fails, the trade is rejected.
 4. Scores each setup by the deck's probability enhancers (shown as dots) and ranks them.
-5. Fills your slots **gradually**: only setups that pass every rule, never more than **3 per sector (PSX)** or **2 per sector (UAE)**. Extra setups wait on the **Waiting list**.
+5. Fills your slots **gradually**: only setups that pass every rule, never more than **3 per sector (PSX)**, **2 per sector (UAE)** or **2 per sector (US)**. Extra setups wait on the **Waiting list**.
 
 Shortlisted stocks within 10% of their lifetime low show an orange tag reading **Near lifetime low · X% above** (information only; it does not change the score or the action). "Lifetime" means since the first price Yahoo has. For a stock with under 24 months of history, a small grey line "since listing (under 24 months)" appears under the tag, because its lifetime low is only the low since it started trading.
 
@@ -33,7 +33,7 @@ Stocks with fewer than 24 monthly candles use **controlling Weekly zones only** 
 4. Go to the **Actions** tab, open **investment Setup scan**, click **Run workflow**.
 5. When it finishes (a few minutes), your page is at `https://<your-user>.github.io/<repo-name>/`.
 
-After that it runs by itself every weekday at 14:00 UTC (19:00 Pakistan, 18:00 UAE). On most days it does nothing; on the last
+After that it runs by itself every weekday at 14:00 UTC (19:00 Pakistan, 18:00 UAE) and again at 22:00 UTC, after the US market has closed. The 14:00 run shows the US tab from the last completed US candles, so the 22:00 run is the one that updates it. On most days it does nothing; on the last
 weekday of a week, month or quarter it scans and updates the page.
 
 ## Your portfolio file: `portfolio.csv`
@@ -45,6 +45,7 @@ market,ticker,status,entry,stop,date,note
 PSX,OGDC,open,100,92,2026-12-22,
 PSX,MEBL,pending,,,,limit order placed
 UAE,EMAAR,open,60,55,2026-12-22,
+US,NVDA,open,150,138,2026-12-22,
 ```
 
 - `status`: `open` = bought, `pending` = limit order placed but not filled, `closed` = sold (or just delete the line).
@@ -90,3 +91,10 @@ Sectors: PSX sectors for the first 43 stocks come from your list, the rest are m
 | `tests/` | automatic checks (`python -m pytest tests`) |
 | `docs/` | the generated results page |
 | `.github/workflows/scan.yml` | the schedule |
+
+## US stocks and the Shariah note
+
+`data/watchlist_us.csv` holds 47 US stocks (plain Yahoo symbols such as `AAPL`, prices in USD). The `note` column shows a small label under each stock on the page:
+- **Shariah: likely OK**, **Shariah: check** or **Shariah: likely NOT**, with a short reason.
+- These labels are **my estimate from each company's business type only**. Debt and interest-income ratios change every quarter, so check each stock on Zoya or Musaffa before you buy. They are not a ruling.
+- US stocks are tagged by sector with my own tags, so you can edit them in the CSV. Crypto miners share one sector ("Bitcoin Mining"), so the 2-per-sector limit stops you holding more than two of them.

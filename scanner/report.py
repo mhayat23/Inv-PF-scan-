@@ -39,7 +39,8 @@ td.n{color:#6e7681}td.tk{font-weight:650}td.tk small,td small{display:block;font
 .tag.wait{background:#2d2208;color:#e3b341;border:1px solid #9e6a03}
 .tag.held{background:#0c2d6b33;color:#79c0ff;border:1px solid #1f6feb}
 .tag.warn{background:#3a1216;color:#ff7b72;border:1px solid #da3633}
-.lt{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:12px;background:#3b2a12;border:1px solid #9a6a20;color:#ffa657;font-size:11.5px;font-weight:600}
+.sh{display:block;width:fit-content;max-width:230px;white-space:normal;line-height:1.35;margin-top:4px;padding:2px 8px;border-radius:12px;font-size:11.5px;font-weight:600;border:1px solid}.sh.yes{background:#10281a;border-color:#2e7d46;color:#56d364}.sh.chk{background:#2e2511;border-color:#9a7b20;color:#e3b341}.sh.no{background:#2d1517;border-color:#9a3a3a;color:#ff7b72}
+.lt{display:block;width:fit-content;margin-top:4px;padding:2px 8px;border-radius:12px;background:#3b2a12;border:1px solid #9a6a20;color:#ffa657;font-size:11.5px;font-weight:600}
 .lt2{display:block;color:#8b949e;font-size:11px;margin-top:2px}
 .lc{color:#e3b341;font-size:11.5px}
 .two{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
@@ -106,6 +107,9 @@ def panel(market: str, m: dict, active: bool) -> str:
     if m.get("max_per_stock"):
         kpi += f'<p class="foot" style="margin:-8px 0 14px">Maximum per stock (10% rule): <b>{cur} {m["max_per_stock"]:,.0f}</b></p>'
 
+    if cfg.get("panel_note"):
+        kpi += f'<p class="foot" style="margin:-4px 0 14px">{esc(cfg["panel_note"])}</p>'
+
     held_tickers = [h["ticker"] for h in m["holdings"]]
     slot_html = ""
     for t in held_tickers:
@@ -142,6 +146,10 @@ def panel(market: str, m: dict, active: bool) -> str:
                 sector_note += f'<span class="lt">&#9660; Near lifetime low &middot; {d:.0f}% above</span>'
                 if r.get("short_history"):
                     sector_note += '<span class="lt2">since listing (under 24 months)</span>'
+
+            if r.get("note"):
+                nk = "no" if "NOT" in r["note"] else "yes" if "OK" in r["note"] else "chk"
+                sector_note += f'<span class="sh {nk}">{esc(r["note"])}</span>'
 
             rr = "-" if s["rr"] is None else f'{s["rr"]:.1f}:1'
             final = s["targets"][-1] if len(s["targets"]) > 1 else s["t1"]
