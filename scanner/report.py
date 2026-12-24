@@ -150,7 +150,8 @@ def panel(market: str, m: dict, active: bool) -> str:
                     sector_note += '<span class="lt2">since listing (under 24 months)</span>'
 
             if r.get("note"):
-                nk = "no" if "NOT" in r["note"] else "yes" if "OK" in r["note"] else "chk"
+                nl = r["note"].lower()
+                nk = "no" if nl.startswith("non") or "not" in nl else "chk" if "check" in nl else "yes"
                 sector_note += f'<span class="sh {nk}">{esc(r["note"])}</span>'
 
             rr = "-" if s["rr"] is None else f'{s["rr"]:.1f}:1'

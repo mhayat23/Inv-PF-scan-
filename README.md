@@ -1,6 +1,6 @@
 # Trading Setup: investment Setup scanner
 
-Scans your PSX list (132 stocks, 10 portfolio slots), your UAE Shariah list (30 stocks, 6 slots) and your US list (47 stocks, 6 slots) after the
+Scans your PSX list (132 stocks, 10 portfolio slots), your UAE Shariah list (30 stocks, 6 slots) and your US list (55 stocks, 6 slots) after the
 close on the **last weekday of every week, month and quarter**, and publishes a results page with only the best
 high-probability setups. **Long only. No shorts.**
 
@@ -104,7 +104,7 @@ Sectors: PSX sectors for the first 43 stocks come from your list, the rest are m
 
 ## US stocks and the Shariah note
 
-`data/watchlist_us.csv` holds 47 US stocks (plain Yahoo symbols such as `AAPL`, prices in USD). The `note` column shows a small label under each stock on the page:
-- **Shariah: likely OK**, **Shariah: check** or **Shariah: likely NOT**, with a short reason.
-- These labels are **my estimate from each company's business type only**. Debt and interest-income ratios change every quarter, so check each stock on Zoya or Musaffa before you buy. They are not a ruling.
+`data/watchlist_us.csv` holds 55 US stocks (plain Yahoo symbols such as `AAPL`, prices in USD). The `note` column shows a small label under each stock on the page:
+- **Shariah** (green) for the 40 stocks you named as Shariah, and **Non-Shariah** (red) for all the others. The labels follow your own list, not my estimate.
+- Debt and interest-income ratios change every quarter, so re-check a stock on Zoya or Musaffa before you buy. To change a label, edit the `note` column in the CSV (any text starting with "Non" shows red, "Shariah: check" shows amber, anything else green).
 - US stocks are tagged by sector with my own tags, so you can edit them in the CSV. Crypto miners share one sector ("Bitcoin Mining"), so the 2-per-sector limit stops you holding more than two of them.

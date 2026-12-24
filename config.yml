@@ -21,7 +21,7 @@ markets:
     slots: 6
     max_per_sector: 2         # my default (the same as UAE). Change it here if you want another limit
     currency: USD
-    panel_note: "Shariah labels are my estimate from each company's business type only. Debt and interest ratios change every quarter, so check each stock on Zoya or Musaffa before you buy."
+    panel_note: "Shariah / Non-Shariah labels follow your own list (the stocks you named as Shariah are marked Shariah, all others Non-Shariah). Debt and interest ratios change every quarter, so re-check a stock on Zoya or Musaffa before you buy."
 
   CRYPTO:
     label: "Crypto & Commodities"
