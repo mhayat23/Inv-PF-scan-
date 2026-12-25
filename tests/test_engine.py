@@ -304,13 +304,13 @@ def test_direct_zone_entry_needs_a_fresh_zone_but_engulf_and_breakout_do_not():
 def test_us_watchlist_and_market_settings():
     import yaml as _y
     wl = D.load_watchlist(Path(__file__).resolve().parent.parent / "data" / "watchlist_us.csv")
-    assert len(wl) == 47 and wl["ticker"].is_unique
+    assert len(wl) == 50 and wl["ticker"].is_unique
     assert (wl["yahoo"] == wl["ticker"]).all()                 # plain Yahoo symbols
     assert (wl["sector"].str.strip() != "").all()
     assert set(wl["note"]) == {"Shariah", "Non-Shariah"}          # his own final list: 26 Shariah, the rest Non-Shariah
-    assert (wl["note"] == "Shariah").sum() == 26
-    assert (wl.set_index("ticker")["note"][["AVGO", "AMD", "V", "MA", "INOD"]] == "Shariah").all()
-    assert (wl.set_index("ticker")["note"][["IREN", "UNH", "ORCL", "ABBV", "RIOT"]] == "Non-Shariah").all()
+    assert (wl["note"] == "Shariah").sum() == 24
+    assert (wl.set_index("ticker")["note"][["AVGO", "AMD", "AAPL", "NVDA", "INOD"]] == "Shariah").all()
+    assert (wl.set_index("ticker")["note"][["IREN", "UNH", "ORCL", "ABBV", "V"]] == "Non-Shariah").all()
     cfg = _y.safe_load(open(Path(__file__).resolve().parent.parent / "config.yml", encoding="utf-8"))
     us = cfg["markets"]["US"]
     assert us["slots"] == 6 and us["max_per_sector"] == 2 and us["currency"] == "USD"
@@ -387,3 +387,58 @@ def test_crypto_tab_has_its_own_risk_setting():
 def test_uae_watchlist_is_all_shariah():
     wl = D.load_watchlist(ROOT / "data" / "watchlist_uae.csv")
     assert len(wl) == 30 and (wl["note"] == "Shariah").all()
+
+
+# ---------------------------------------------------------------- quarterly Shariah refresh
+from scanner import shariah as SH
+
+
+def _m(cap=1000.0, debt=100.0, cash=100.0, rev=500.0, interest=5.0):
+    return {"market_cap": cap, "debt": debt, "cash": cash, "revenue": rev, "interest_income": interest}
+
+
+def test_shariah_screen_rules():
+    assert SH.screen(_m(), "yes")[0] == "Shariah"
+    assert SH.screen(_m(debt=300.0), "yes")[0] == "Non-Shariah"          # 30 % of market cap fails
+    assert SH.screen(_m(debt=299.0), "yes")[0] == "Shariah"
+    assert SH.screen(_m(cash=400.0), "yes")[0] == "Non-Shariah"
+    assert SH.screen(_m(interest=25.0), "yes")[0] == "Non-Shariah"       # 5 % of revenue fails
+    assert SH.screen(_m(), "no")[0] == "Non-Shariah"                     # business not permissible
+    assert SH.screen(_m(), "manual")[0] is None                          # never touched
+    assert SH.screen({"market_cap": 1000.0}, "yes")[0] is None           # missing numbers: keep the label
+    assert SH.screen(_m(interest=None), "yes")[0] is None                # cannot confirm the 5 % screen
+    assert SH.screen(_m(debt=900.0, interest=None), "yes")[0] == "Non-Shariah"   # a clear fail still counts
+
+
+def test_shariah_refresh_changes_only_what_is_clear_and_logs_it(tmp_path):
+    csv, log = tmp_path / "w.csv", tmp_path / "log.csv"
+    pd.DataFrame([
+        dict(ticker="AAA", yahoo="AAA", note="Shariah", business="yes"),          # now fails on debt -> flips
+        dict(ticker="BBB", yahoo="BBB", note="Non-Shariah", business="yes"),      # now passes -> flips
+        dict(ticker="CCC", yahoo="CCC", note="Shariah", business="yes"),          # Yahoo has nothing -> kept
+        dict(ticker="DDD", yahoo="DDD", note="Non-Shariah", business="manual"),   # hand set -> kept
+        dict(ticker="EEE", yahoo="EEE", note="Shariah", business="no"),           # business no -> Non
+        dict(ticker="FFF", yahoo="FFF", note="Shariah", business="yes"),          # Yahoo call crashes -> kept
+    ]).to_csv(csv, index=False)
+    data = {"AAA": _m(debt=500.0), "BBB": _m(), "CCC": {}, "DDD": _m(), "EEE": _m()}
+
+    def fake(sym):
+        if sym == "FFF":
+            raise RuntimeError("boom")
+        return data[sym]
+    ch = SH.refresh(csv, log, fake, "2027-02-20")
+    assert {c["ticker"]: c["new"] for c in ch} == {"AAA": "Non-Shariah", "BBB": "Shariah", "EEE": "Non-Shariah"}
+    out = pd.read_csv(csv, dtype=str, keep_default_na=False).set_index("ticker")["note"].to_dict()
+    assert out == {"AAA": "Non-Shariah", "BBB": "Shariah", "CCC": "Shariah", "DDD": "Non-Shariah",
+                   "EEE": "Non-Shariah", "FFF": "Shariah"}
+    lg = pd.read_csv(log, dtype=str, keep_default_na=False)
+    assert list(lg["ticker"]) == ["AAA", "BBB", "EEE"] and (lg["date"] == "2027-02-20").all()
+    assert SH.refresh(csv, log, fake, "2027-02-21") == []                # second run: nothing new
+
+
+def test_us_watchlist_has_business_column_and_final_shariah_list():
+    wl = D.load_watchlist(ROOT / "data" / "watchlist_us.csv").set_index("ticker")
+    assert set(wl["business"]) == {"yes", "no", "manual"} and len(wl) == 50
+    sh = set("AAPL NVDA AVGO TSLA LLY MU AMD XOM JNJ CSCO PG CVX KO MRK HD INTC AMAT LRCX ARM VRT ANET ALAB CRWD INOD".split())
+    assert set(wl.index[wl["note"] == "Shariah"]) == sh
+    assert wl.loc[["UNH", "RTX"], "business"].eq("no").all()

@@ -1,48 +1,51 @@
-ticker,name,sector,sector_source,weight,tier,yahoo,note
-IREN,IREN Limited,Bitcoin Mining,My tag from business type,,,IREN,Non-Shariah
-CORZ,Core Scientific,Bitcoin Mining,My tag from business type,,,CORZ,Non-Shariah
-WULF,TeraWulf,Bitcoin Mining,My tag from business type,,,WULF,Non-Shariah
-CIFR,Cipher Mining,Bitcoin Mining,My tag from business type,,,CIFR,Non-Shariah
-HUT,Hut 8,Bitcoin Mining,My tag from business type,,,HUT,Non-Shariah
-RIOT,Riot Platforms,Bitcoin Mining,My tag from business type,,,RIOT,Non-Shariah
-ALAB,Astera Labs,Semiconductors,My tag from business type,,,ALAB,Non-Shariah
-PLTR,Palantir Technologies,Software,My tag from business type,,,PLTR,Non-Shariah
-AMD,Advanced Micro Devices,Semiconductors,My tag from business type,,,AMD,Shariah
-MRVL,Marvell Technology,Semiconductors,My tag from business type,,,MRVL,Shariah
-VRT,Vertiv Holdings,Industrial Technology,My tag from business type,,,VRT,Shariah
-SYM,Symbotic,Industrial Technology,My tag from business type,,,SYM,Non-Shariah
-NBIS,Nebius Group,AI Cloud & Data Centers,My tag from business type,,,NBIS,Non-Shariah
-GTLB,GitLab,Software,My tag from business type,,,GTLB,Non-Shariah
-INOD,Innodata,Software,My tag from business type,,,INOD,Shariah
-LLY,Eli Lilly,Pharma,My tag from business type,,,LLY,Shariah
-MU,Micron Technology,Semiconductors,My tag from business type,,,MU,Shariah
-V,Visa,Payments,My tag from business type,,,V,Shariah
-XOM,Exxon Mobil,Energy,My tag from business type,,,XOM,Shariah
-JNJ,Johnson & Johnson,Pharma,My tag from business type,,,JNJ,Shariah
-MA,Mastercard,Payments,My tag from business type,,,MA,Shariah
-ABBV,AbbVie,Pharma,My tag from business type,,,ABBV,Non-Shariah
-CVX,Chevron,Energy,My tag from business type,,,CVX,Shariah
-CSCO,Cisco Systems,Networking & Optical,My tag from business type,,,CSCO,Shariah
-PG,Procter & Gamble,Consumer Staples,My tag from business type,,,PG,Shariah
-KO,Coca-Cola,Consumer Staples,My tag from business type,,,KO,Shariah
-HD,Home Depot,Retail,My tag from business type,,,HD,Shariah
-MRK,Merck & Co,Pharma,My tag from business type,,,MRK,Shariah
-UNH,UnitedHealth Group,Health Insurance,My tag from business type,,,UNH,Non-Shariah
-INTC,Intel,Semiconductors,My tag from business type,,,INTC,Shariah
-AMAT,Applied Materials,Semiconductor Equipment,My tag from business type,,,AMAT,Shariah
-RTX,RTX Corporation,Aerospace & Defense,My tag from business type,,,RTX,Non-Shariah
-LRCX,Lam Research,Semiconductor Equipment,My tag from business type,,,LRCX,Shariah
-ORCL,Oracle,Software,My tag from business type,,,ORCL,Non-Shariah
-AVGO,Broadcom,Semiconductors,My tag from business type,,,AVGO,Shariah
-ANET,Arista Networks,Networking & Optical,My tag from business type,,,ANET,Shariah
-ARM,Arm Holdings,Semiconductors,My tag from business type,,,ARM,Shariah
-CEG,Constellation Energy,Power & Utilities,My tag from business type,,,CEG,Non-Shariah
-VST,Vistra,Power & Utilities,My tag from business type,,,VST,Non-Shariah
-CRWD,CrowdStrike,Software,My tag from business type,,,CRWD,Shariah
-APP,AppLovin,Software,My tag from business type,,,APP,Non-Shariah
-CRWV,CoreWeave,AI Cloud & Data Centers,My tag from business type,,,CRWV,Non-Shariah
-SNOW,Snowflake,Software,My tag from business type,,,SNOW,Shariah
-DDOG,Datadog,Software,My tag from business type,,,DDOG,Non-Shariah
-COHR,Coherent,Networking & Optical,My tag from business type,,,COHR,Shariah
-LITE,Lumentum,Networking & Optical,My tag from business type,,,LITE,Shariah
-APLD,Applied Digital,AI Cloud & Data Centers,My tag from business type,,,APLD,Non-Shariah
+ticker,name,sector,sector_source,weight,tier,yahoo,note,business
+IREN,IREN Limited,Bitcoin Mining,My tag from business type,,,IREN,Non-Shariah,manual
+CORZ,Core Scientific,Bitcoin Mining,My tag from business type,,,CORZ,Non-Shariah,manual
+WULF,TeraWulf,Bitcoin Mining,My tag from business type,,,WULF,Non-Shariah,manual
+CIFR,Cipher Mining,Bitcoin Mining,My tag from business type,,,CIFR,Non-Shariah,manual
+HUT,Hut 8,Bitcoin Mining,My tag from business type,,,HUT,Non-Shariah,manual
+RIOT,Riot Platforms,Bitcoin Mining,My tag from business type,,,RIOT,Non-Shariah,manual
+ALAB,Astera Labs,Semiconductors,My tag from business type,,,ALAB,Shariah,yes
+PLTR,Palantir Technologies,Software,My tag from business type,,,PLTR,Non-Shariah,yes
+AMD,Advanced Micro Devices,Semiconductors,My tag from business type,,,AMD,Shariah,yes
+MRVL,Marvell Technology,Semiconductors,My tag from business type,,,MRVL,Non-Shariah,yes
+VRT,Vertiv Holdings,Industrial Technology,My tag from business type,,,VRT,Shariah,yes
+SYM,Symbotic,Industrial Technology,My tag from business type,,,SYM,Non-Shariah,yes
+NBIS,Nebius Group,AI Cloud & Data Centers,My tag from business type,,,NBIS,Non-Shariah,yes
+GTLB,GitLab,Software,My tag from business type,,,GTLB,Non-Shariah,yes
+INOD,Innodata,Software,My tag from business type,,,INOD,Shariah,yes
+LLY,Eli Lilly,Pharma,My tag from business type,,,LLY,Shariah,yes
+MU,Micron Technology,Semiconductors,My tag from business type,,,MU,Shariah,yes
+V,Visa,Payments,My tag from business type,,,V,Non-Shariah,manual
+XOM,Exxon Mobil,Energy,My tag from business type,,,XOM,Shariah,yes
+JNJ,Johnson & Johnson,Pharma,My tag from business type,,,JNJ,Shariah,yes
+MA,Mastercard,Payments,My tag from business type,,,MA,Non-Shariah,manual
+ABBV,AbbVie,Pharma,My tag from business type,,,ABBV,Non-Shariah,yes
+CVX,Chevron,Energy,My tag from business type,,,CVX,Shariah,yes
+CSCO,Cisco Systems,Networking & Optical,My tag from business type,,,CSCO,Shariah,yes
+PG,Procter & Gamble,Consumer Staples,My tag from business type,,,PG,Shariah,yes
+KO,Coca-Cola,Consumer Staples,My tag from business type,,,KO,Shariah,yes
+HD,Home Depot,Retail,My tag from business type,,,HD,Shariah,yes
+MRK,Merck & Co,Pharma,My tag from business type,,,MRK,Shariah,yes
+UNH,UnitedHealth Group,Health Insurance,My tag from business type,,,UNH,Non-Shariah,no
+INTC,Intel,Semiconductors,My tag from business type,,,INTC,Shariah,yes
+AMAT,Applied Materials,Semiconductor Equipment,My tag from business type,,,AMAT,Shariah,yes
+RTX,RTX Corporation,Aerospace & Defense,My tag from business type,,,RTX,Non-Shariah,no
+LRCX,Lam Research,Semiconductor Equipment,My tag from business type,,,LRCX,Shariah,yes
+ORCL,Oracle,Software,My tag from business type,,,ORCL,Non-Shariah,yes
+AVGO,Broadcom,Semiconductors,My tag from business type,,,AVGO,Shariah,yes
+ANET,Arista Networks,Networking & Optical,My tag from business type,,,ANET,Shariah,yes
+ARM,Arm Holdings,Semiconductors,My tag from business type,,,ARM,Shariah,yes
+CEG,Constellation Energy,Power & Utilities,My tag from business type,,,CEG,Non-Shariah,yes
+VST,Vistra,Power & Utilities,My tag from business type,,,VST,Non-Shariah,yes
+CRWD,CrowdStrike,Software,My tag from business type,,,CRWD,Shariah,yes
+APP,AppLovin,Software,My tag from business type,,,APP,Non-Shariah,yes
+CRWV,CoreWeave,AI Cloud & Data Centers,My tag from business type,,,CRWV,Non-Shariah,yes
+SNOW,Snowflake,Software,My tag from business type,,,SNOW,Non-Shariah,yes
+DDOG,Datadog,Software,My tag from business type,,,DDOG,Non-Shariah,yes
+COHR,Coherent,Networking & Optical,My tag from business type,,,COHR,Non-Shariah,yes
+LITE,Lumentum,Networking & Optical,My tag from business type,,,LITE,Non-Shariah,yes
+APLD,Applied Digital,AI Cloud & Data Centers,My tag from business type,,,APLD,Non-Shariah,yes
+AAPL,Apple,Consumer Technology,My tag from business type,,,AAPL,Shariah,yes
+NVDA,NVIDIA,Semiconductors,My tag from business type,,,NVDA,Shariah,yes
+TSLA,Tesla,Automotive,My tag from business type,,,TSLA,Shariah,yes

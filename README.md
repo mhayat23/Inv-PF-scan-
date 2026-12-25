@@ -104,8 +104,20 @@ Sectors: PSX sectors for the first 43 stocks come from your list, the rest are m
 
 ## US stocks and the Shariah note
 
-`data/watchlist_us.csv` holds 47 US stocks (plain Yahoo symbols such as `AAPL`, prices in USD). The `note` column shows a small label under each stock on the page:
-- **Shariah** (green) for the 26 stocks you named as Shariah on 2026-12-25 (LLY, V, XOM, JNJ, MA, CVX, CSCO, PG, KO, HD, MRK, AMD, MRVL, VRT, MU, ARM, ANET, AVGO, CRWD, SNOW, INTC, AMAT, LRCX, COHR, LITE, INOD), and **Non-Shariah** (red) for all the others. You made this list after I checked Musaffa and Zoya, so it follows your decision.
+`data/watchlist_us.csv` holds 50 US stocks (plain Yahoo symbols such as `AAPL`, prices in USD). The `note` column shows a small label under each stock on the page:
+- **Shariah** (green) for the 24 stocks you named on 2026-12-25 (AAPL, NVDA, AVGO, TSLA, LLY, MU, AMD, XOM, JNJ, CSCO, PG, CVX, KO, MRK, HD, INTC, AMAT, LRCX, ARM, VRT, ANET, ALAB, CRWD, INOD), and **Non-Shariah** (red) for all the others.
 - Debt and interest-income ratios change every quarter, so re-check a stock on Zoya or Musaffa before you buy. To change a label, edit the `note` column in the CSV (text containing "check" shows amber, text starting with "Non" shows red, anything else green).
 - The UAE tab uses the same label: all 30 UAE stocks are on your Shariah list, so each shows the green **Shariah** tag.
 - US stocks are tagged by sector with my own tags, so you can edit them in the CSV. Crypto miners share one sector ("Bitcoin Mining"), so the 2-per-sector limit stops you holding more than two of them.
+
+
+### Quarterly Shariah refresh (automatic)
+
+The workflow `Shariah quarterly refresh (US tab)` runs on the 20th of February, May, August and November (when almost every US company has filed its quarterly report). You can also press **Run workflow** on it in the Actions tab. It re-screens every US stock and saves the new labels in `data/watchlist_us.csv`. Every change is written to `data/shariah_log.csv` (date, stock, old label, new label, reason), so you can see what flipped.
+
+How it decides, from Yahoo Finance numbers (my approximation of the AAOIFI financial screens, not Musaffa or Zoya):
+- debt under 30% of market cap, cash and deposits under 30% of market cap, interest income under 5% of revenue. A stock that passes all three is **Shariah**; one that fails any is **Non-Shariah**.
+- **Business activity can't be read from numbers**, so it comes from the `business` column in the CSV: `yes` (permissible, the numbers decide), `no` (always Non-Shariah: UNH insurance, RTX defense) or `manual` (never changed automatically: V, MA and the six bitcoin miners, where scholars differ). Change it by hand if you disagree.
+- If Yahoo has no number for a stock, its label is left exactly as it is. Nothing is ever guessed.
+- It uses the current market cap, while AAOIFI uses a 36-month average, and Yahoo's interest income is sometimes missing, so a result can differ from Musaffa or Zoya. **The first quarterly run will probably flip some of your hand-set labels.** Read `data/shariah_log.csv` after it, and put a stock on `manual` if you want to keep your own label.
+- The labels saved by this workflow show on the page after the next scan (a push by the workflow does not start one by itself; press **Run workflow** on the scan, or wait for the next scheduled scan).
