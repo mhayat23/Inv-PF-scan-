@@ -308,8 +308,8 @@ def test_us_watchlist_and_market_settings():
     assert (wl["yahoo"] == wl["ticker"]).all()                 # plain Yahoo symbols
     assert (wl["sector"].str.strip() != "").all()
     assert set(wl["note"]) == {"Shariah", "Non-Shariah"}          # his own list: named stocks Shariah, the rest Non-Shariah
-    assert (wl.set_index("ticker")["note"][["AVGO", "AMD", "V", "RTX"]] == "Shariah").all()
-    assert (wl.set_index("ticker")["note"][["IREN", "RIOT", "CEG", "APLD"]] == "Non-Shariah").all()
+    assert (wl.set_index("ticker")["note"][["AVGO", "AMD", "KO", "INTC"]] == "Shariah").all()
+    assert (wl.set_index("ticker")["note"][["IREN", "RIOT", "V", "UNH"]] == "Non-Shariah").all()
     cfg = _y.safe_load(open(Path(__file__).resolve().parent.parent / "config.yml", encoding="utf-8"))
     us = cfg["markets"]["US"]
     assert us["slots"] == 6 and us["max_per_sector"] == 2 and us["currency"] == "USD"
