@@ -1,31 +1,31 @@
-ticker,name,exchange,sector,sector_source,weight,tier,yahoo
-EMAAR,Emaar Properties,DFM,Real Estate,My tag from company name,21.68,A,EMAAR.AE
-DIB,Dubai Islamic Bank,DFM,Banks,My tag from company name,12.35,A,DIB.AE
-ADIB,Abu Dhabi Islamic Bank,ADX,Banks,My tag from company name,10.65,A,ADIB.AE
-DEWA,Dubai Electricity and Water Authority,DFM,Utilities,My tag from company name,6.51,A,DEWA.AE
-ADNOCGAS,ADNOC Gas,ADX,Energy,My tag from company name,6.05,A,ADNOCGAS.AE
-DU,Emirates Integrated Telecommunications,DFM,Telecom,My tag from company name,5.14,A,DU.AE
-ADNOCLS,ADNOC Logistics and Services,ADX,Logistics & Shipping,My tag from company name,3.81,A,ADNOCLS.AE
-ADNOCDRILL,ADNOC Drilling,ADX,Energy,My tag from company name,3.7,A,ADNOCDRILL.AE
-AIRARABIA,Air Arabia,DFM,Transport,My tag from company name,3.11,A,AIRARABIA.AE
-EMAARDEV,Emaar Development,DFM,Real Estate,My tag from company name,2.96,A,EMAARDEV.AE
-ADNOCDIST,ADNOC Distribution,ADX,Energy,My tag from company name,2.75,A,ADNOCDIST.AE
-SALIK,Salik,DFM,Transport,My tag from company name,2.7,A,SALIK.AE
-SIB,Sharjah Islamic Bank,ADX,Banks,My tag from company name,1.83,A,SIB.AE
-AMR,Americana Restaurants International,ADX,Consumer,My tag from company name,1.79,A,AMR.AE
-PUREHEALTH,Pure Health Holding,ADX,Healthcare,My tag from company name,1.65,A,PUREHEALTH.AE
-BOROUGE,Borouge,ADX,Chemicals,My tag from company name,1.62,A,BOROUGE.AE
-TALABAT,Talabat Holding,DFM,Consumer,My tag from company name,1.29,A,TALABAT.AE
-PARKIN,Parkin,DFM,Transport,My tag from company name,1.25,A,PARKIN.AE
-ETIHADENERGY,Etihad Energy Holding,DFM,,Unclear - left blank,1.17,A,ETIHADENERGY.AE
-DANA,Dana Gas,ADX,Energy,My tag from company name,1.11,A,DANA.AE
-APEX,Apex Investment,ADX,Investment & Holding,My tag from company name,0.95,B,APEX.AE
-PRESIGHT,Presight AI Holding,ADX,Technology,My tag from company name,0.82,B,PRESIGHT.AE
-EMPOWER,Emirates Central Cooling Systems,DFM,Utilities,My tag from company name,0.81,B,EMPOWER.AE
-LULU,Lulu Retail Holdings,ADX,Consumer,My tag from company name,0.72,B,LULU.AE
-NMDCENR,NMDC Energy,ADX,Energy,My tag from company name,0.71,B,NMDCENR.AE
-SPACE42,Space42,ADX,Technology,My tag from company name,0.71,B,SPACE42.AE
-UPP,Union Properties,DFM,Real Estate,My tag from company name,0.59,B,UPP.AE
-DEYAAR,Deyaar Development,DFM,Real Estate,My tag from company name,0.54,B,DEYAAR.AE
-ANAN,Anan Investment Holding,ADX,Investment & Holding,My tag from company name,0.33,C,ANAN.AE
-AMLAK,Amlak Finance,DFM,Financial Services,My tag from company name,0.27,C,AMLAK.AE
+ticker,name,exchange,sector,sector_source,weight,tier,yahoo,note
+EMAAR,Emaar Properties,DFM,Real Estate,My tag from company name,21.68,A,EMAAR.AE,Shariah
+DIB,Dubai Islamic Bank,DFM,Banks,My tag from company name,12.35,A,DIB.AE,Shariah
+ADIB,Abu Dhabi Islamic Bank,ADX,Banks,My tag from company name,10.65,A,ADIB.AE,Shariah
+DEWA,Dubai Electricity and Water Authority,DFM,Utilities,My tag from company name,6.51,A,DEWA.AE,Shariah
+ADNOCGAS,ADNOC Gas,ADX,Energy,My tag from company name,6.05,A,ADNOCGAS.AE,Shariah
+DU,Emirates Integrated Telecommunications,DFM,Telecom,My tag from company name,5.14,A,DU.AE,Shariah
+ADNOCLS,ADNOC Logistics and Services,ADX,Logistics & Shipping,My tag from company name,3.81,A,ADNOCLS.AE,Shariah
+ADNOCDRILL,ADNOC Drilling,ADX,Energy,My tag from company name,3.7,A,ADNOCDRILL.AE,Shariah
+AIRARABIA,Air Arabia,DFM,Transport,My tag from company name,3.11,A,AIRARABIA.AE,Shariah
+EMAARDEV,Emaar Development,DFM,Real Estate,My tag from company name,2.96,A,EMAARDEV.AE,Shariah
+ADNOCDIST,ADNOC Distribution,ADX,Energy,My tag from company name,2.75,A,ADNOCDIST.AE,Shariah
+SALIK,Salik,DFM,Transport,My tag from company name,2.7,A,SALIK.AE,Shariah
+SIB,Sharjah Islamic Bank,ADX,Banks,My tag from company name,1.83,A,SIB.AE,Shariah
+AMR,Americana Restaurants International,ADX,Consumer,My tag from company name,1.79,A,AMR.AE,Shariah
+PUREHEALTH,Pure Health Holding,ADX,Healthcare,My tag from company name,1.65,A,PUREHEALTH.AE,Shariah
+BOROUGE,Borouge,ADX,Chemicals,My tag from company name,1.62,A,BOROUGE.AE,Shariah
+TALABAT,Talabat Holding,DFM,Consumer,My tag from company name,1.29,A,TALABAT.AE,Shariah
+PARKIN,Parkin,DFM,Transport,My tag from company name,1.25,A,PARKIN.AE,Shariah
+ETIHADENERGY,Etihad Energy Holding,DFM,,Unclear - left blank,1.17,A,ETIHADENERGY.AE,Shariah
+DANA,Dana Gas,ADX,Energy,My tag from company name,1.11,A,DANA.AE,Shariah
+APEX,Apex Investment,ADX,Investment & Holding,My tag from company name,0.95,B,APEX.AE,Shariah
+PRESIGHT,Presight AI Holding,ADX,Technology,My tag from company name,0.82,B,PRESIGHT.AE,Shariah
+EMPOWER,Emirates Central Cooling Systems,DFM,Utilities,My tag from company name,0.81,B,EMPOWER.AE,Shariah
+LULU,Lulu Retail Holdings,ADX,Consumer,My tag from company name,0.72,B,LULU.AE,Shariah
+NMDCENR,NMDC Energy,ADX,Energy,My tag from company name,0.71,B,NMDCENR.AE,Shariah
+SPACE42,Space42,ADX,Technology,My tag from company name,0.71,B,SPACE42.AE,Shariah
+UPP,Union Properties,DFM,Real Estate,My tag from company name,0.59,B,UPP.AE,Shariah
+DEYAAR,Deyaar Development,DFM,Real Estate,My tag from company name,0.54,B,DEYAAR.AE,Shariah
+ANAN,Anan Investment Holding,ADX,Investment & Holding,My tag from company name,0.33,C,ANAN.AE,Shariah
+AMLAK,Amlak Finance,DFM,Financial Services,My tag from company name,0.27,C,AMLAK.AE,Shariah

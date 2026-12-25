@@ -107,4 +107,5 @@ Sectors: PSX sectors for the first 43 stocks come from your list, the rest are m
 `data/watchlist_us.csv` holds 47 US stocks (plain Yahoo symbols such as `AAPL`, prices in USD). The `note` column shows a small label under each stock on the page:
 - **Shariah** (green) for the 26 stocks you named as Shariah on 2026-12-25 (LLY, V, XOM, JNJ, MA, CVX, CSCO, PG, KO, HD, MRK, AMD, MRVL, VRT, MU, ARM, ANET, AVGO, CRWD, SNOW, INTC, AMAT, LRCX, COHR, LITE, INOD), and **Non-Shariah** (red) for all the others. You made this list after I checked Musaffa and Zoya, so it follows your decision.
 - Debt and interest-income ratios change every quarter, so re-check a stock on Zoya or Musaffa before you buy. To change a label, edit the `note` column in the CSV (text containing "check" shows amber, text starting with "Non" shows red, anything else green).
+- The UAE tab uses the same label: all 30 UAE stocks are on your Shariah list, so each shows the green **Shariah** tag.
 - US stocks are tagged by sector with my own tags, so you can edit them in the CSV. Crypto miners share one sector ("Bitcoin Mining"), so the 2-per-sector limit stops you holding more than two of them.

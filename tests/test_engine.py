@@ -382,3 +382,8 @@ def test_crypto_tab_has_its_own_risk_setting():
     crypto, _ = E.plan_trade(100, 80, [], False, own, "limit")
     assert shared["entry"] > 80 and shared["entry"] < 100 and round(shared["entry"], 2) == round(80 / 0.88, 2)
     assert crypto["entry"] == 100
+
+
+def test_uae_watchlist_is_all_shariah():
+    wl = D.load_watchlist(ROOT / "data" / "watchlist_uae.csv")
+    assert len(wl) == 30 and (wl["note"] == "Shariah").all()
