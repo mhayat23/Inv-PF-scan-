@@ -307,9 +307,11 @@ def test_us_watchlist_and_market_settings():
     assert len(wl) == 47 and wl["ticker"].is_unique
     assert (wl["yahoo"] == wl["ticker"]).all()                 # plain Yahoo symbols
     assert (wl["sector"].str.strip() != "").all()
-    assert set(wl["note"]) == {"Shariah", "Non-Shariah"}          # his own list: named stocks Shariah, the rest Non-Shariah
-    assert (wl.set_index("ticker")["note"][["AVGO", "AMD", "KO", "INTC"]] == "Shariah").all()
-    assert (wl.set_index("ticker")["note"][["IREN", "RIOT", "V", "MA"]] == "Non-Shariah").all()
+    kinds = {n.split(" (")[0] for n in wl["note"]}
+    assert kinds == {"Shariah", "Non-Shariah", "Shariah: check"}   # from the Musaffa and Zoya pages read on 2026-12-25
+    assert (wl.set_index("ticker")["note"][["AVGO", "AMD", "V", "MA"]] == "Shariah").all()
+    assert (wl.set_index("ticker")["note"][["IREN", "UNH", "RTX"]] == "Non-Shariah").all()
+    assert wl.set_index("ticker")["note"]["ORCL"].startswith("Shariah: check")
     cfg = _y.safe_load(open(Path(__file__).resolve().parent.parent / "config.yml", encoding="utf-8"))
     us = cfg["markets"]["US"]
     assert us["slots"] == 6 and us["max_per_sector"] == 2 and us["currency"] == "USD"

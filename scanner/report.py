@@ -151,7 +151,7 @@ def panel(market: str, m: dict, active: bool) -> str:
 
             if r.get("note"):
                 nl = r["note"].lower()
-                nk = "no" if nl.startswith("non") or "not" in nl else "chk" if "check" in nl else "yes"
+                nk = "chk" if "check" in nl else "no" if nl.startswith("non") or "not" in nl else "yes"
                 sector_note += f'<span class="sh {nk}">{esc(r["note"])}</span>'
 
             rr = "-" if s["rr"] is None else f'{s["rr"]:.1f}:1'
