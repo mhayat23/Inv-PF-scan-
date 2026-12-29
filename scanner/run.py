@@ -77,12 +77,14 @@ def main():
     asof = pd.Timestamp(args.asof) if args.asof else pd.Timestamp(datetime.now(timezone.utc).date())
     any247 = any(m.get("calendar_247") for m in cfg["markets"].values())
     scan_day, why = D.is_scan_day(asof, any247)
+    if not scan_day and cfg.get("scan_every_weekday", False) and asof.weekday() < 5:
+        scan_day, why = True, ["daily"]            # refresh prices, flags and holdings after every close
     if not scan_day and not args.force:
         print(f"{asof.date()} is not the last weekday of a week, month or quarter: nothing to scan.")
         set_output("skipped", "true")
         return
     set_output("skipped", "false")
-    names = {"247week": "first weekday after the Sunday close (crypto week)", "247month": "first weekday after the month close (crypto month)"}
+    names = {"daily": "daily update after the close (zones only change when a weekly, monthly or quarterly candle closes)", "247week": "first weekday after the Sunday close (crypto week)", "247month": "first weekday after the month close (crypto month)"}
     why_txt = ", ".join(names.get(w, f"last day of the {w}") for w in why) if why else "manual run"
 
     pf = PF.load_portfolio(args.portfolio)

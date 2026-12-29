@@ -5,6 +5,12 @@ provider: yfinance            # yfinance | csv_dir (put OHLCV files in data/manu
 manual_data_dir: data/manual
 output_dir: docs
 
+# true = the page is rebuilt after every weekday close (prices, flags, holdings alerts).
+# The zones themselves still come only from FINISHED weekly, monthly and 3-month candles, so a controlling
+# Weekly zone is confirmed by the Friday weekly close, never by a candle that is still open.
+# false = full scan only on the last weekday of a week, month or quarter.
+scan_every_weekday: true
+
 markets:
   PSX:
     watchlist: data/watchlist_psx.csv

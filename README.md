@@ -1,10 +1,14 @@
 # Trading Setup: investment Setup scanner
 
-Scans your PSX list (132 stocks, 10 portfolio slots), your UAE Shariah list (30 stocks, 6 slots) and your US list (47 stocks, 6 slots) after the
-close on the **last weekday of every week, month and quarter**, and publishes a results page with only the best
+Scans your PSX list (132 stocks, 10 portfolio slots), your UAE Shariah list (30 stocks, 6 slots) and your US list (50 stocks, 6 slots), plus a Crypto & Commodities list (8 instruments, 3 slots) after the
+close, and publishes a results page with only the best
 high-probability setups. **Long only. No shorts.**
 
 This repo is the **investment Setup** only. The Swing Setup (six deck strategies) lives in its own repo.
+
+## How often it updates
+
+The page is rebuilt after **every weekday close** (14:00 UTC for PSX and UAE, 22:00 UTC for the US; crypto and commodities are included in both). That refreshes prices, the Pink and Green flags and your holdings alerts. It does **not** change the zones: a controlling Weekly zone is confirmed only by a *finished* weekly candle (the Friday close), a Monthly or 3-Month zone by a finished monthly or quarterly candle, so a zone can appear or disappear only after those closes. To go back to full scans only on the last day of a week, month or quarter, set `scan_every_weekday: false` in `config.yml`.
 
 ## What it does
 
@@ -33,8 +37,7 @@ Stocks with fewer than 24 monthly candles use **controlling Weekly zones only** 
 4. Go to the **Actions** tab, open **investment Setup scan**, click **Run workflow**.
 5. When it finishes (a few minutes), your page is at `https://<your-user>.github.io/<repo-name>/`.
 
-After that it runs by itself every weekday at 14:00 UTC (19:00 Pakistan, 18:00 UAE) and again at 22:00 UTC, after the US market has closed. The 14:00 run shows the US tab from the last completed US candles, so the 22:00 run is the one that updates it. On most days it does nothing; on the last
-weekday of a week, month or quarter it scans and updates the page.
+After that it runs by itself every weekday at 14:00 UTC (19:00 Pakistan, 18:00 UAE) and again at 22:00 UTC, after the US market has closed. The 14:00 run shows the US tab from the last completed US candles, so the 22:00 run is the one that updates it. Every weekday it rebuilds the page (see "How often it updates" above); the zones only change when a weekly, monthly or quarterly candle finishes.
 
 ## Your portfolio file: `portfolio.csv`
 
